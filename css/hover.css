@@ -1,0 +1,109 @@
+/* Fonts, tokens and the HOVER SYSTEM — shared by the pages (via base.css) and the prototype shell. */
+
+/* ---------- Fonts (fonts/*.woff2, with local() as a fallback) ---------- */
+@font-face { font-family: "Founders Grotesk"; font-weight: 400; src: url("../fonts/FoundersGrotesk-Regular.woff2") format("woff2"), local("Founders Grotesk Regular"), local("FoundersGrotesk-Regular"); }
+@font-face { font-family: "Founders Grotesk"; font-weight: 500; src: url("../fonts/FoundersGrotesk-Medium.woff2") format("woff2"), local("Founders Grotesk Medium"), local("FoundersGrotesk-Medium"); }
+@font-face { font-family: "Heldane Text"; font-weight: 400; src: url("../fonts/HeldaneText-Regular.woff2") format("woff2"), local("Heldane Text Regular"), local("HeldaneText-Regular"); }
+@font-face { font-family: "Heldane Text"; font-weight: 400; font-style: italic; src: url("../fonts/HeldaneText-RegularItalic.woff2") format("woff2"), local("Heldane Text Regular Italic"), local("HeldaneText-RegularItalic"); }
+
+/* ---------- Tokens (from Figma variables) ---------- */
+:root {
+  --black: #000;
+  --white: #fff;
+  --off-white: #F2F0EB;
+  --black-64: rgba(0,0,0,.64);
+  --black-48: rgba(0,0,0,.48);
+  --black-24: rgba(0,0,0,.24);
+  --white-64: rgba(255,255,255,.64);
+  --white-48: rgba(255,255,255,.48);
+  --white-32: rgba(255,255,255,.32);
+  --white-24: rgba(255,255,255,.24);
+  --underline-color: #333333;  /* was #5A5A5A in Figma; darkened per review */
+
+  --space-01: 4px;  --space-02: 8px;  --space-03: 16px; --space-04: 24px;
+  --space-05: 32px; --space-06: 40px; --space-07: 48px; --space-08: 56px;
+  --space-09: 64px; --space-11: 96px; --space-12: 128px;
+
+  --sans: "Founders Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Heldane Text", Georgia, "Times New Roman", serif;
+
+  /* hover timings (from Figma prototype reactions) */
+  --hover-fast: 150ms;   /* CTA buttons: Smart animate, Ease out, 150ms */
+  --hover-card: 300ms;   /* Image cards: Smart animate, Ease out, 300ms */
+  --hover-ease: cubic-bezier(0, 0, 0.58, 1); /* Figma "Ease out" */
+}
+
+/* =========================================================
+   HOVER SYSTEM
+   Each type below mirrors a Figma hover component set.
+   ========================================================= */
+
+/* 1. cta — Outline button, light (Figma: "CTA", "Light Mode CTA Hover")
+      Smart animate · Ease out · 150ms */
+[data-hover="cta"] { display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--black); color: var(--black); background: transparent; font-weight: 500;
+  transition: background-color var(--hover-fast) var(--hover-ease), color var(--hover-fast) var(--hover-ease); }
+[data-hover="cta"]:hover { background: var(--black); color: var(--white); }
+.cta-sm { padding: var(--space-01) var(--space-02); }   /* header Subscribe, 32px tall */
+.cta-lg { padding: var(--space-03) var(--space-04); }   /* Subscribe now, 56px tall */
+
+/* 2. cta-dark — Outline button on black (Figma: "Dark Mode CTA")
+      Smart animate · Ease out · 150ms */
+[data-hover="cta-dark"] { display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--white); color: var(--white); background: transparent; font-weight: 500;
+  transition: background-color var(--hover-fast) var(--hover-ease), color var(--hover-fast) var(--hover-ease), border-color var(--hover-fast) var(--hover-ease); }
+[data-hover="cta-dark"]:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.site-footer [data-hover="cta-dark"] { border-color: var(--white-32); color: var(--white-32); }
+.site-footer [data-hover="cta-dark"]:hover { border-color: var(--white); background: var(--white); color: var(--black); }
+
+/* 3. link-underline — Text link with 2px rule under it (Figma: "Link Hover")
+      Instant · text + rule #000 → #000 48% */
+[data-hover="link-underline"] { display: inline-flex; align-items: center; padding: var(--space-01) 0; border-bottom: 2px solid var(--black); color: var(--black); font-weight: 500; }
+[data-hover="link-underline"]:hover { color: var(--black-48); border-bottom-color: var(--black-48); }
+.on-dark [data-hover="link-underline"] { color: var(--white); border-bottom-color: var(--white); }
+.on-dark [data-hover="link-underline"]:hover { color: var(--white-48); border-bottom-color: var(--white-48); }
+
+/* 4. text-dim — Nav / filter / list text (Figma: "Store", "Small Text Hover", "The Art of Fiction")
+      Instant · text (and icon) #000 → #000 48% */
+[data-hover="text-dim"] { cursor: pointer; }
+[data-hover="text-dim"]:hover, [data-hover="text-dim"]:hover * { color: var(--black-48); }
+[data-hover="text-dim"]:hover img, [data-hover="text-dim"]:hover svg { opacity: .48; }
+
+/* 5. text-dim-dark — light text on black (inferred from text-dim for the footer)
+      Instant · white 64% → white 100% */
+[data-hover="text-dim-dark"] { cursor: pointer; }
+[data-hover="text-dim-dark"]:hover { color: var(--white) !important; }
+
+/* 6. title-underline — Article / image+text / product items
+      (Figma: "Article Item Hover", "Img+Text Item Hover", "Img +Text Item Hover", "Product")
+      Instant · underline on .h-title: 2.5% thickness, 21% offset, #333333 */
+[data-hover="title-underline"] { cursor: pointer; display: block; }
+[data-hover="title-underline"] .h-title { text-decoration: underline transparent; text-decoration-thickness: 0.025em; text-underline-offset: 0.21em; text-decoration-skip-ink: auto; }
+[data-hover="title-underline"]:hover .h-title { text-decoration-color: var(--underline-color); }
+[data-hover="title-underline"] .h-meta { color: var(--black-64); }
+[data-hover="title-underline"]:hover .h-meta { color: var(--black); }
+.on-dark [data-hover="title-underline"]:hover .h-title { text-decoration-color: var(--white-64); }
+
+/* 7. card-overlay — Full-bleed image card with text (Figma: "Card Hover" ×2)
+      Smart animate · Ease out · 300ms · adds #000 20% layer over image */
+[data-hover="card-overlay"] { position: relative; cursor: pointer; isolation: isolate; }
+[data-hover="card-overlay"] .h-media { position: relative; }
+[data-hover="card-overlay"] .h-media::after, [data-hover="card-overlay"].h-media::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); opacity: 0; transition: opacity var(--hover-card) var(--hover-ease); pointer-events: none; z-index: 1; }
+[data-hover="card-overlay"]:hover .h-media::after, [data-hover="card-overlay"].h-media:hover::after { opacity: 1; }
+[data-hover="card-overlay"] .h-content { position: relative; z-index: 2; }
+
+/* 8. media-lighten — Image in a media/gallery grid (Figma: "Media Hover")
+      Instant · adds #FFF 10% layer over image */
+[data-hover="media-lighten"] { cursor: pointer; display: block; }
+[data-hover="media-lighten"] .h-media { position: relative; }
+[data-hover="media-lighten"] .h-media::after, [data-hover="media-lighten"].h-media::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.1); opacity: 0; pointer-events: none; }
+[data-hover="media-lighten"]:hover .h-media::after, [data-hover="media-lighten"].h-media:hover::after { opacity: 1; }
+
+/* 9. tab — Small filter tabs (Figma: "Small Tab Hover": Default / Hover / Selected)
+      Instant · hover text → 48% · click → Selected (2px black bottom rule) */
+[data-hover="tab"] { display: inline-flex; padding-bottom: 2px; /* + 2px rule = Figma's 4px bottom pad with inside stroke (28px total) */ border-bottom: 2px solid transparent; font-weight: 500; cursor: pointer; }
+[data-hover="tab"]:hover { color: var(--black-48); }
+[data-hover="tab"].is-selected { border-bottom-color: var(--black); color: var(--black); }
+
+/* 10. text-brighten — muted (48%) list items that aren't selected (inferred, Bookstores lists)
+      Instant · #000 48% → #000 100% */
+[data-hover="text-brighten"] { cursor: pointer; }
+[data-hover="text-brighten"]:hover, [data-hover="text-brighten"]:hover * { color: var(--black) !important; }

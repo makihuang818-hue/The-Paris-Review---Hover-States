@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Collections — The Paris Review</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  /* page-specific styles only — prefix with a page class, e.g. .p-home */
+  .p-collections .top { padding: var(--space-11) var(--space-06) var(--space-07); }
+  .p-collections .top h1 { font-family: var(--serif); font-size: 72px; line-height: 80px; font-weight: 400; }
+  .p-collections .list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 40px; padding: 0 var(--space-06); background: var(--white); }
+  .p-collections .card { width: 660px; height: 825px; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--space-06); color: var(--white); overflow: hidden; }
+  .p-collections .card .bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .p-collections .card .bg img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .p-collections .card .bg.crop img { inset: auto; width: 170.99%; height: 170.7%; left: -35.54%; top: -70.7%; }
+  .p-collections .card .grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0) 50%); }
+  .p-collections .card .text { display: flex; flex-direction: column; gap: var(--space-02); width: 100%; }
+  .p-collections .card .tags { display: flex; align-items: center; gap: var(--space-02); }
+  .p-collections .card .tags img { width: 24px; height: 24px; }
+  .p-collections .card .titles { display: flex; flex-direction: column; }
+  .p-collections .card .title { display: block; }
+  .p-collections .pagination { display: flex; gap: var(--space-04); align-items: center; padding: var(--space-06) 390px var(--space-11) 40px; }
+  .p-collections .pagination .is-current { font-weight: 500; }
+</style>
+</head>
+<body data-page="collections" class="p-collections">
+
+<!-- Shared header (Figma component "Header", 1440×128) -->
+<header class="site-header">
+  <div class="left">
+    <a href="home.html"><img class="logo" src="../assets/logo.svg" alt="The Paris Review"></a>
+    <a href="#" class="t-label" data-hover="text-dim">Read</a>
+  </div>
+  <nav class="right t-label">
+    <a href="store.html" data-hover="text-dim">Store</a>
+    <a href="#" data-hover="text-dim">Sign in</a>
+    <a href="#" class="cta-sm" data-hover="cta">Subscribe</a>
+    <a href="#" data-hover="text-dim" aria-label="Search"><img class="icon" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTExLjUgMkMxNi43NDY3IDIgMjEgNi4yNTMzIDIxIDExLjVDMjEgMTMuODU0NiAyMC4xNDEyIDE2LjAwNzIgMTguNzIyNyAxNy42NjdMMjIuNzU0OSAyMS40MTAyTDIxLjMyNTIgMjIuOTQ5MkwxNy4xODg1IDE5LjEwNzRDMTUuNjAyNSAyMC4yOTUyIDEzLjYzMzkgMjEgMTEuNSAyMUM2LjI1MzMgMjEgMiAxNi43NDY3IDIgMTEuNUMyIDYuMjUzMyA2LjI1MzMgMiAxMS41IDJaTTExLjUgNC4wOTk2MUM3LjQxOTY1IDQuMDk5NjEgNC4wOTk2MSA3LjQxOTYgNC4wOTk2MSAxMS41QzQuMDk5NjEgMTUuNTgwNCA3LjQxOTY1IDE4LjkwMDQgMTEuNSAxOC45MDA0QzE1LjU4MDMgMTguOTAwNCAxOC45MDA0IDE1LjU4MDQgMTguOTAwNCAxMS41QzE4LjkwMDQgNy40MTk2IDE1LjU4MDQgNC4wOTk2MSAxMS41IDQuMDk5NjFaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></a>
+  </nav>
+</header>
+
+<main>
+  <section class="top">
+    <h1>Collections</h1>
+  </section>
+  <section class="list">
+    <a href="#" class="card" data-hover="card-overlay">
+      <span class="bg h-media" aria-hidden="true"><img src="../assets/collections/card-1.jpg" alt=""><span class="grad"></span></span>
+      <span class="text h-content">
+        <span class="tags t-label"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTEyLjUgMUMxOC44NTEzIDEgMjQgNi4xNDg3MyAyNCAxMi41QzI0IDE4Ljg1MTMgMTguODUxMyAyNCAxMi41IDI0QzYuMTQ4NzMgMjQgMSAxOC44NTEzIDEgMTIuNUMxIDYuMTQ4NzMgNi4xNDg3MyAxIDEyLjUgMVpNMTIuNSAzQzcuMjUzMjkgMyAzIDcuMjUzMjkgMyAxMi41QzMgMTcuNzQ2NyA3LjI1MzI5IDIyIDEyLjUgMjJDMTcuNzQ2NyAyMiAyMiAxNy43NDY3IDIyIDEyLjVDMjIgNy4yNTMyOSAxNy43NDY3IDMgMTIuNSAzWk0xMy41IDEyLjA4NTlMMTcuNzA3IDE2LjI5M0wxNi4yOTMgMTcuNzA3TDExLjUgMTIuOTE0MVY1LjVIMTMuNVYxMi4wODU5WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt="" width="24" height="24">Available through July</span>
+        <span class="titles">
+          <span class="title t-h3">Philip Roth</span>
+          <span class="title t-h3-em">A Life in Controversy and Clarity</span>
+        </span>
+        <span class="meta t-caption">Selected by Name</span>
+      </span>
+    </a>
+    <a href="#" class="card" data-hover="card-overlay">
+      <span class="bg h-media" aria-hidden="true"><img src="../assets/collections/card-2.jpg" alt=""><span class="grad"></span></span>
+      <span class="text h-content">
+        <span class="titles">
+          <span class="title t-h3">The Art of Becoming</span>
+          <span class="title t-h3-em">Writers on Beginnings</span>
+        </span>
+        <span class="meta t-caption">Selected by Name</span>
+      </span>
+    </a>
+    <a href="#" class="card" data-hover="card-overlay">
+      <span class="bg crop h-media" aria-hidden="true"><img src="../assets/collections/card-3.jpg" alt=""><span class="grad"></span></span>
+      <span class="text h-content">
+        <span class="titles">
+          <span class="title t-h3">On Landscape, Loss, and the Language of the Natural World</span>
+        </span>
+        <span class="meta t-caption">Selected by Name</span>
+      </span>
+    </a>
+    <a href="#" class="card" data-hover="card-overlay">
+      <span class="bg h-media" aria-hidden="true"><img src="../assets/collections/card-4.jpg" alt=""><span class="grad"></span></span>
+      <span class="text h-content">
+        <span class="titles">
+          <span class="title t-h3">Susan Sontag</span>
+          <span class="title t-h3-em">The Mind Behind the Lens of Culture and Criticism</span>
+        </span>
+        <span class="meta t-caption">Selected by Name</span>
+      </span>
+    </a>
+  </section>
+  <nav class="pagination" aria-label="Pagination">
+    <a href="#" class="t-caption is-current" data-hover="text-dim" aria-current="page">1</a>
+    <a href="#" class="t-caption" data-hover="text-dim">2</a>
+    <a href="#" class="t-caption" data-hover="text-dim">3</a>
+    <a href="#" class="t-caption" data-hover="text-dim">4</a>
+    <a href="#" class="t-caption" data-hover="text-dim">5</a>
+  </nav>
+</main>
+
+<!-- Shared footer (Figma component "Footer", 1440×900) -->
+<footer class="site-footer">
+  <div class="inner">
+    <div class="newsletter">
+      <div class="fieldset">
+        <p class="t-label">What’s new?</p>
+        <p class="t-h2">Sign up for our news and announcements.</p>
+        <label class="field"><input type="email" placeholder="E-mail address"></label>
+      </div>
+      <div><a href="#" class="cta-lg" data-hover="cta-dark">Sign up</a></div>
+    </div>
+    <div class="links">
+      <div class="col"><p>About</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">About Us</a></li><li><a href="#" data-hover="text-dim-dark">Masthead</a></li><li><a href="#" data-hover="text-dim-dark">Prizes</a></li><li><a href="#" data-hover="text-dim-dark">Media Kit</a></li><li><a href="#" data-hover="text-dim-dark">Opportunities</a></li><li><a href="#" data-hover="text-dim-dark">Submissions</a></li></ul></div>
+      <div class="col"><p>More</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Authors</a></li><li><a href="#" data-hover="text-dim-dark">Audio</a></li><li><a href="#" data-hover="text-dim-dark">Bookstores</a></li><li><a href="store.html" data-hover="text-dim-dark">Shop</a></li><li><a href="#" data-hover="text-dim-dark">Events</a></li><li><a href="#" data-hover="text-dim-dark">Donate</a></li></ul></div>
+      <div class="col"><p>Connect</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Subscribe</a></li><li><a href="#" data-hover="text-dim-dark">Newsletters</a></li><li><a href="#" data-hover="text-dim-dark">Substack</a></li><li><a href="#" data-hover="text-dim-dark">Contact</a></li><li><a href="#" data-hover="text-dim-dark">Educators</a></li></ul></div>
+      <div class="col"><p>Social</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Instagram</a></li><li><a href="#" data-hover="text-dim-dark">Facebook</a></li><li><a href="#" data-hover="text-dim-dark">X</a></li><li><a href="#" data-hover="text-dim-dark">Bluesky</a></li><li><a href="#" data-hover="text-dim-dark">RSS</a></li></ul></div>
+    </div>
+  </div>
+  <p class="legal">©2026 The Paris Review. All rights reserved. &nbsp;<a href="#" data-hover="text-dim-dark">Legal</a></p>
+</footer>
+
+<script src="../js/page.js"></script>
+</body>
+</html>
