@@ -48,7 +48,7 @@ Each style is a `data-hover="…"` hook defined in `css/hover.css`.
 | Text brighten, dark *(inferred)* | white 64% → 100% | Instant |
 | Title underline | underline 2.5% thick, 21% offset, #333333; meta 64% → 100% | Instant |
 | Card darken | adds 20% black layer over the image | Smart animate · Ease out · 300ms |
-| Image lighten | adds 10% white layer over the image | Instant |
+| Image lighten | adds 20% white layer over the image | Instant |
 | Tab | text → 48%; click selects (2px bottom rule) | Instant |
 | Muted text brighten *(inferred)* | 48% → 100% black | Instant |
 

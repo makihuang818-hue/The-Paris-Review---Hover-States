@@ -91,10 +91,10 @@
 [data-hover="card-overlay"] .h-content { position: relative; z-index: 2; }
 
 /* 8. media-lighten — Image in a media/gallery grid (Figma: "Media Hover")
-      Instant · adds #FFF 10% layer over image */
+      Instant · adds #FFF 20% layer over image (Figma has 10%; raised to 20% per review) */
 [data-hover="media-lighten"] { cursor: pointer; display: block; }
 [data-hover="media-lighten"] .h-media { position: relative; }
-[data-hover="media-lighten"] .h-media::after, [data-hover="media-lighten"].h-media::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.1); opacity: 0; pointer-events: none; }
+[data-hover="media-lighten"] .h-media::after, [data-hover="media-lighten"].h-media::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.2); opacity: 0; pointer-events: none; }
 [data-hover="media-lighten"]:hover .h-media::after, [data-hover="media-lighten"].h-media:hover::after { opacity: 1; }
 
 /* 9. tab — Small filter tabs (Figma: "Small Tab Hover": Default / Hover / Selected)

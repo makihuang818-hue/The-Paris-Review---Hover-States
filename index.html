@@ -56,10 +56,6 @@
   .type .head::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ui-text); flex: none; margin-right: -15px; opacity: 0; transform: scale(.4); transition: opacity .15s, transform .15s, margin .15s; }
   .type.is-active .head::before { opacity: 1; transform: scale(1); margin-right: 0; }
   .type .name { font-weight: 600; font-size: 13.5px; flex: 1; }
-  .type .chips { margin-left: auto; display: flex; gap: 4px; flex: none; }
-  .chip { font-size: 11px; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
-  .chip.anim { background: #1a1a1a; color: #fff; }
-  .chip.inferred { background: #fff4e5; color: #a35a00; }
 </style>
 </head>
 <body>
@@ -173,7 +169,7 @@ window.addEventListener("resize", fit);
 function renderTypes() {
   $("#types").innerHTML = TYPES.map((t) => `
     <div class="type${t.id === activeType ? " is-active" : ""}" data-type="${t.id}">
-      <div class="head"><span class="name">${t.name}</span><span class="chips">${t.inferred ? `<span class="chip inferred">Inferred</span>` : ""}<span class="chip anim">${t.anim}</span></span></div>
+      <div class="head"><span class="name">${t.name}</span></div>
     </div>`).join("");
 }
 $("#types").addEventListener("click", (e) => {
