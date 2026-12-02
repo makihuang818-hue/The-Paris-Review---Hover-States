@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Store</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+
+  .p-store .top { padding: var(--space-11) var(--space-06) var(--space-07); }
+  .p-store .t-h1 { font-family: var(--serif); font-size: 72px; line-height: 80px; font-weight: 400; width: 893px; }
+  .p-store .util-wrap { border-top: 1px solid var(--black); }
+  .p-store .util { padding: var(--space-06) var(--space-06) 0; display: flex; align-items: center; justify-content: space-between; }
+  .p-store .tabs { display: flex; gap: var(--space-03); align-items: center; }
+  .p-store .sort { display: flex; gap: var(--space-01); align-items: flex-start; }
+  .p-store .sort .current { padding-bottom: var(--space-01); border-bottom: 2px solid currentColor; }
+  .p-store .main { padding: var(--space-11) 0 160px; display: flex; flex-direction: column; gap: var(--space-11); }
+  .p-store .grid { display: flex; flex-wrap: wrap; gap: 64px 40px; padding: 0 var(--space-06); }
+  .p-store .product { width: 426.66px; display: flex; flex-direction: column; gap: var(--space-02); }
+  .p-store .media { height: 534px; background: var(--black); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .p-store .media.off { background: var(--off-white); }
+  .p-store .media img { width: 100%; height: 100%; object-fit: cover; }
+  .p-store .media img[style] { object-position: top; }
+  .p-store .pagination { display: flex; gap: var(--space-04); align-items: center; padding: 0 var(--space-06); opacity: .9; }
+  .p-store .pagination .is-current { font-weight: 500; }
+</style>
+</head>
+<body data-page="store" class="p-store">
+
+<!-- Shared header (Figma component "Header", 1440×128) -->
+<header class="site-header">
+  <div class="left">
+    <a href="home.html"><img class="logo" src="../assets/logo.svg" alt="The Paris Review"></a>
+    <a href="#" class="t-label" data-hover="text-dim">Read</a>
+  </div>
+  <nav class="right t-label">
+    <a href="store.html" data-hover="text-dim">Store</a>
+    <a href="#" data-hover="text-dim">Sign in</a>
+    <a href="#" class="cta-sm" data-hover="cta">Subscribe</a>
+    <a href="#" data-hover="text-dim" aria-label="Search"><img class="icon" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTExLjUgMkMxNi43NDY3IDIgMjEgNi4yNTMzIDIxIDExLjVDMjEgMTMuODU0NiAyMC4xNDEyIDE2LjAwNzIgMTguNzIyNyAxNy42NjdMMjIuNzU0OSAyMS40MTAyTDIxLjMyNTIgMjIuOTQ5MkwxNy4xODg1IDE5LjEwNzRDMTUuNjAyNSAyMC4yOTUyIDEzLjYzMzkgMjEgMTEuNSAyMUM2LjI1MzMgMjEgMiAxNi43NDY3IDIgMTEuNUMyIDYuMjUzMyA2LjI1MzMgMiAxMS41IDJaTTExLjUgNC4wOTk2MUM3LjQxOTY1IDQuMDk5NjEgNC4wOTk2MSA3LjQxOTYgNC4wOTk2MSAxMS41QzQuMDk5NjEgMTUuNTgwNCA3LjQxOTY1IDE4LjkwMDQgMTEuNSAxOC45MDA0QzE1LjU4MDMgMTguOTAwNCAxOC45MDA0IDE1LjU4MDQgMTguOTAwNCAxMS41QzE4LjkwMDQgNy40MTk2IDE1LjU4MDQgNC4wOTk2MSAxMS41IDQuMDk5NjFaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="top"><h1 class="t-h1">Store</h1></section>
+
+  <div class="util-wrap">
+    <div class="util">
+      <nav class="tabs" data-tabs>
+      <a href="#" class="t-label is-selected" data-hover="tab">All</a>
+      <a href="#" class="t-label" data-hover="tab">Accessories</a>
+      <a href="#" class="t-label" data-hover="tab">Apparel</a>
+      <a href="#" class="t-label" data-hover="tab">Books</a>
+      <a href="#" class="t-label" data-hover="tab">Issues</a>
+      <a href="#" class="t-label" data-hover="tab">Home</a>
+      <a href="#" class="t-label" data-hover="tab">Posters</a>
+      <a href="#" class="t-label" data-hover="tab">Prints</a>
+      </nav>
+      <a href="#" class="sort t-label" data-hover="text-dim"><span>Sort by</span><span class="current">featured</span></a>
+    </div>
+  </div>
+
+  <section class="main">
+    <div class="grid">
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-01.jpg" alt="The Paris Review No.256, Summer 2026" style="width:193px;height:296px"></div>
+        <div class="text t-label"><p class="h-title">The Paris Review No.256, Summer 2026</p><p>$22</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-02.jpg" alt="Joan Jonas x The Paris Review (Limited Edition)"></div>
+        <div class="text t-label"><p class="h-title">Joan Jonas x The Paris Review (Limited Edition)</p><p class="c-48">Sold out</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-03.jpg" alt="Reversible Pocket Tote"></div>
+        <div class="text t-label"><p class="h-title">Reversible Pocket Tote</p><p>$60</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-04.jpg" alt="Outline Long Sleeve Tee"></div>
+        <div class="text t-label"><p class="h-title">Outline Long Sleeve Tee</p><p>$40</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/home/shop-tote.jpg" alt="The Beach Bag"></div>
+        <div class="text t-label"><p class="h-title">The Beach Bag</p><p>$45</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media off"><img src="../assets/store/product-06.jpg" alt="Donald Sultan, Orange Flowers Poster Edition" style="width:275px;height:365px"></div>
+        <div class="text t-label"><p class="h-title">Donald Sultan, Orange Flowers Poster Edition</p><p>$150</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-07.jpg" alt="Baseball Cap in Butter Yellow"></div>
+        <div class="text t-label"><p class="h-title">Baseball Cap in Butter Yellow</p><p>$35</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-08.jpg" alt="Poster—Too Hot or Too Cold"></div>
+        <div class="text t-label"><p class="h-title">Poster—&quot;Too Hot or Too Cold&quot;</p><p>$45</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-09.jpg" alt="Ringer Tee"></div>
+        <div class="text t-label"><p class="h-title">Ringer Tee</p><p>$35</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-10.jpg" alt="Upside-Down Tote"></div>
+        <div class="text t-label"><p class="h-title">Upside-Down Tote</p><p>$45</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-11.jpg" alt="Denim Cap"></div>
+        <div class="text t-label"><p class="h-title">Denim Cap</p><p>$39</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media off"><img src="../assets/store/product-12.webp" alt="The Writer’s Chapbook: A Compendium of Fact, Opinion, Wit, and Advice from “The Paris Review” Interviews" style="width:268px;height:348px"></div>
+        <div class="text t-label"><p class="h-title">The Writer’s Chapbook: A Compendium of Fact, Opinion, Wit, and Advice from “The Paris Review” Interviews</p><p class="c-48">Sold out</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-13.jpg" alt="Cats Puzzle, Jennifer Barlett (Limited Edition)"></div>
+        <div class="text t-label"><p class="h-title">Cats Puzzle, Jennifer Barlett (Limited Edition)</p><p>$35</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media off"><img src="../assets/store/product-14.jpg" alt="Alex Katz, 1991" style="width:274px;height:400px"></div>
+        <div class="text t-label"><p class="h-title">Alex Katz, 1991</p><p class="c-48">Sold out</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-15.jpg" alt="Issue No.56 Blanket, Mel Bochner (Limited Edition)"></div>
+        <div class="text t-label"><p class="h-title">Issue No.56 Blanket, Mel Bochner (Limited Edition)</p><p class="c-48">Sold out</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-16.jpg" alt="Poetry Cap"></div>
+        <div class="text t-label"><p class="h-title">Poetry Cap</p><p>$35</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-17.jpg" alt="I Dreamed I Found a Red Ruby Tee (Limited Edition)"></div>
+        <div class="text t-label"><p class="h-title">I Dreamed I Found a Red Ruby Tee (Limited Edition)</p><p class="c-48">Sold out</p></div>
+      </a>
+      <a href="#" class="product" data-hover="title-underline">
+        <div class="media"><img src="../assets/store/product-18.jpg" alt="Poster—Cover of The Paris Review No. 241, Fall 2022"></div>
+        <div class="text t-label"><p class="h-title">Poster—Cover of The Paris Review No. 241, Fall 2022</p><p class="c-48">Sold out</p></div>
+      </a>
+    </div>
+    <nav class="pagination" aria-label="Pagination">
+      <a href="#" class="is-current" data-hover="text-dim" aria-current="page">1</a>
+      <a href="#" data-hover="text-dim">2</a>
+      <a href="#" data-hover="text-dim">3</a>
+      <span>…</span>
+      <a href="#" data-hover="text-dim">5</a>
+    </nav>
+  </section>
+</main>
+
+<!-- Shared footer (Figma component "Footer", 1440×900) -->
+<footer class="site-footer">
+  <div class="inner">
+    <div class="newsletter">
+      <div class="fieldset">
+        <p class="t-label">What’s new?</p>
+        <p class="t-h2">Sign up for our news and announcements.</p>
+        <label class="field"><input type="email" placeholder="E-mail address"></label>
+      </div>
+      <div><a href="#" class="cta-lg" data-hover="cta-dark">Sign up</a></div>
+    </div>
+    <div class="links">
+      <div class="col"><p>About</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">About Us</a></li><li><a href="#" data-hover="text-dim-dark">Masthead</a></li><li><a href="#" data-hover="text-dim-dark">Prizes</a></li><li><a href="#" data-hover="text-dim-dark">Media Kit</a></li><li><a href="#" data-hover="text-dim-dark">Opportunities</a></li><li><a href="#" data-hover="text-dim-dark">Submissions</a></li></ul></div>
+      <div class="col"><p>More</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Authors</a></li><li><a href="#" data-hover="text-dim-dark">Audio</a></li><li><a href="#" data-hover="text-dim-dark">Bookstores</a></li><li><a href="store.html" data-hover="text-dim-dark">Shop</a></li><li><a href="#" data-hover="text-dim-dark">Events</a></li><li><a href="#" data-hover="text-dim-dark">Donate</a></li></ul></div>
+      <div class="col"><p>Connect</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Subscribe</a></li><li><a href="#" data-hover="text-dim-dark">Newsletters</a></li><li><a href="#" data-hover="text-dim-dark">Substack</a></li><li><a href="#" data-hover="text-dim-dark">Contact</a></li><li><a href="#" data-hover="text-dim-dark">Educators</a></li></ul></div>
+      <div class="col"><p>Social</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Instagram</a></li><li><a href="#" data-hover="text-dim-dark">Facebook</a></li><li><a href="#" data-hover="text-dim-dark">X</a></li><li><a href="#" data-hover="text-dim-dark">Bluesky</a></li><li><a href="#" data-hover="text-dim-dark">RSS</a></li></ul></div>
+    </div>
+  </div>
+  <p class="legal">©2026 The Paris Review. All rights reserved. &nbsp;<a href="#" data-hover="text-dim-dark">Legal</a></p>
+</footer>
+
+<script src="../js/page.js"></script>
+</body>
+</html>

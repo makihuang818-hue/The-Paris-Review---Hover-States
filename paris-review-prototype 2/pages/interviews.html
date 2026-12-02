@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Interviews</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+
+  .p-interviews .site-header { position: relative; }
+  .p-interviews .hdr-tags { position: absolute; left: 390px; top: 50%; transform: translateY(-50%); display: flex; gap: var(--space-03); }
+
+  /* Top */
+  .p-interviews .top { border-bottom: 1px solid var(--black); padding: var(--space-11) var(--space-06) var(--space-07) 390px; opacity: .9; }
+  .p-interviews .top h1 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 80px; }
+
+  /* Spotlight */
+  .p-interviews .spotlight { border-bottom: 1px solid var(--black); min-height: 900px; padding: var(--space-11) var(--space-06); display: flex; align-items: center; justify-content: center; }
+  .p-interviews .spot-item { width: 660px; display: flex; flex-direction: column; gap: var(--space-05); }
+  .p-interviews .spot-img { width: 309px; height: 386px; object-fit: cover; }
+  .p-interviews .spot-body { display: flex; flex-direction: column; gap: var(--space-05); }
+  .p-interviews .spot-title { display: flex; flex-direction: column; gap: var(--space-01); }
+  .p-interviews .spot-title .names { display: flex; flex-direction: column; }
+  .p-interviews .spot-title .names span { display: block; }
+  .p-interviews .spot-quote { font-family: var(--serif); font-size: 22px; line-height: 35px; text-indent: -9.9px; }
+
+  /* Util */
+  .p-interviews .util { height: 64px; padding: var(--space-06) var(--space-06) 0; display: flex; align-items: center; justify-content: space-between; }
+  .p-interviews .dropdown { display: inline-flex; align-items: center; gap: var(--space-02); }
+  .p-interviews .chev { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+  .p-interviews .chev img { width: 8.27px; height: 5.41px; }
+  .p-interviews .view { display: flex; gap: var(--space-03); }
+  .p-interviews .view a { display: block; width: 24px; height: 24px; }
+  .p-interviews .view img { width: 24px; height: 24px; }
+  .p-interviews .view .is-off { opacity: .32; }
+
+  /* Main */
+  .p-interviews .main { padding: var(--space-11) var(--space-06); display: flex; flex-direction: column; gap: var(--space-11); }
+  .p-interviews .issue { display: flex; gap: var(--space-06); align-items: flex-start; }
+  .p-interviews .issue-label { width: 310px; flex: none; font-weight: 500; }
+  .p-interviews .issue-label .no { font-size: 32px; line-height: 40px; }
+  .p-interviews .issue-items { width: 1010px; display: flex; flex-wrap: wrap; gap: var(--space-11) var(--space-06); }
+
+  /* Interview item (Img + Text) */
+  .p-interviews .item { width: 310px; display: flex; flex-direction: column; gap: var(--space-03); }
+  .p-interviews .item .img { width: 310px; height: 387.5px; object-fit: cover; object-position: top; }
+  .p-interviews .item .txt { padding-right: var(--space-04); display: flex; flex-direction: column; gap: var(--space-01); }
+  .p-interviews .item .names { display: flex; flex-direction: column; }
+  .p-interviews .item .names span { display: block; }
+
+  /* Pagination */
+  .p-interviews .pagination { padding: 0 390px var(--space-11); display: flex; gap: var(--space-04); align-items: center; }
+  .p-interviews .pagination a, .p-interviews .pagination span { font-weight: 400; }
+  .p-interviews .pagination .is-current { font-weight: 500; }
+
+  /* From the archive */
+  .p-interviews .archive { border-top: 1px solid var(--black); padding: var(--space-11) var(--space-06); display: flex; flex-direction: column; gap: var(--space-07); }
+  .p-interviews .archive-row { display: flex; gap: var(--space-06); align-items: flex-start; }
+</style>
+</head>
+<body data-page="interviews" class="p-interviews">
+
+<!-- Header (Figma "Header" on Interviews: Read · Quarterly · Store · My Review · Give a Gift) -->
+<header class="site-header">
+  <div class="left">
+    <a href="home.html"><img class="logo" src="../assets/logo.svg" alt="The Paris Review"></a>
+    <a href="#" class="t-label" data-hover="text-dim">Read</a>
+  </div>
+  <nav class="hdr-tags t-label">
+    <a href="issue.html" data-hover="text-dim">Quarterly</a>
+  </nav>
+  <nav class="right t-label">
+    <a href="store.html" data-hover="text-dim">Store</a>
+    <a href="#" data-hover="text-dim">My Review</a>
+    <a href="#" class="cta-sm" data-hover="cta">Give a Gift</a>
+    <a href="#" data-hover="text-dim" aria-label="Search"><img class="icon" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTExLjUgMkMxNi43NDY3IDIgMjEgNi4yNTMzIDIxIDExLjVDMjEgMTMuODU0NiAyMC4xNDEyIDE2LjAwNzIgMTguNzIyNyAxNy42NjdMMjIuNzU0OSAyMS40MTAyTDIxLjMyNTIgMjIuOTQ5MkwxNy4xODg1IDE5LjEwNzRDMTUuNjAyNSAyMC4yOTUyIDEzLjYzMzkgMjEgMTEuNSAyMUM2LjI1MzMgMjEgMiAxNi43NDY3IDIgMTEuNUMyIDYuMjUzMyA2LjI1MzMgMiAxMS41IDJaTTExLjUgNC4wOTk2MUM3LjQxOTY1IDQuMDk5NjEgNC4wOTk2MSA3LjQxOTYgNC4wOTk2MSAxMS41QzQuMDk5NjEgMTUuNTgwNCA3LjQxOTY1IDE4LjkwMDQgMTEuNSAxOC45MDA0QzE1LjU4MDMgMTguOTAwNCAxOC45MDA0IDE1LjU4MDQgMTguOTAwNCAxMS41QzE4LjkwMDQgNy40MTk2IDE1LjU4MDQgNC4wOTk2MSAxMS41IDQuMDk5NjFaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></a>
+  </nav>
+</header>
+
+<main>
+<section class="top"><h1>Interviews</h1></section>
+
+<!-- Spotlight (designer-wired: "Img +Text Item Hover") -->
+<section class="spotlight">
+  <a href="#" class="spot-item" data-hover="title-underline">
+    <img class="spot-img" src="../assets/interviews/antonella-anedda.jpg" alt="Antonella Anedda">
+    <div class="spot-body">
+      <div class="spot-title">
+        <p class="t-label">109</p>
+        <p class="names"><span class="t-h2 h-title">Antonella Anedda</span><span class="t-h2 h-title" style="font-style:italic">The Art of Poetry No. 109</span></p>
+        <p class="t-caption h-meta">Interviewed by Susan Stewart</p>
+      </div>
+      <p class="spot-quote">“I thought that perhaps poetry could create a relationship with absence, with death, transposing the present into another space and time.”</p>
+    </div>
+  </a>
+</section>
+
+<!-- Util: series dropdown (→ interviews-series.html) + view toggle (list → interviews-index.html) -->
+<section class="util">
+  <a href="interviews-series.html" class="dropdown t-label" data-hover="text-dim">All Series <span class="chev"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjguMjczNDQiIGhlaWdodD0iNS40MDkxOCIgdmlld0JveD0iMCAwIDguMjczNDQgNS40MDkxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IlZlY3RvciAoU3Ryb2tlKSIgZD0iTTguMjczNDQgMS4yNzM0NEw0LjEzNjcyIDUuNDA5MThMMCAxLjI3MzQ0TDEuMjczNDQgMEw0LjEzNjcyIDIuODYzMjhMNyAwTDguMjczNDQgMS4yNzM0NFoiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo=" alt=""></span></a>
+  <div class="view">
+    <a href="interviews.html" data-hover="text-dim" aria-label="Grid view" aria-current="true"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTIyIDExLjA0OThIMjIuMDA1OVYxMi45NTAySDIyVjIySDJWMkgyMlYxMS4wNDk4Wk0xMi45NTAyIDIwLjA5OTZIMjAuMDk5NlYxMi45NTAySDEyLjk1MDJWMjAuMDk5NlpNMy45MDAzOSAyMC4wOTk2SDExLjA0OThWMTIuOTUwMkgzLjkwMDM5VjIwLjA5OTZaTTEyLjk1MDIgMTEuMDQ5OEgyMC4wOTk2VjMuOTAwMzlIMTIuOTUwMlYxMS4wNDk4Wk0zLjkwMDM5IDExLjA0OThIMTEuMDQ5OFYzLjkwMDM5SDMuOTAwMzlWMTEuMDQ5OFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==" alt=""></a>
+    <a href="interviews-index.html" class="is-off" data-hover="text-dim" aria-label="List view"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTIuNSAxOEMzLjMyODQ1IDE4IDQgMTguNjcxNSA0IDE5LjVDNCAyMC4zMjg0IDMuMzI4NDUgMjEgMi41IDIxQzEuNjcxNTUgMjEgMSAyMC4zMjg0IDEgMTkuNUMxIDE4LjY3MTUgMS42NzE1NSAxOCAyLjUgMThaTTIyIDIwLjVINi41VjE4LjVIMjJWMjAuNVpNMi41IDEwLjVDMy4zMjg0NSAxMC41IDQgMTEuMTcxNSA0IDEyQzQgMTIuODI4NSAzLjMyODQ1IDEzLjUgMi41IDEzLjVDMS42NzE1NSAxMy41IDEgMTIuODI4NSAxIDEyQzEgMTEuMTcxNSAxLjY3MTU1IDEwLjUgMi41IDEwLjVaTTIyIDEzSDYuNVYxMUgyMlYxM1pNMi41IDNDMy4zMjg0NSAzIDQgMy42NzE1NSA0IDQuNUM0IDUuMzI4NDUgMy4zMjg0NSA2IDIuNSA2QzEuNjcxNTUgNiAxIDUuMzI4NDUgMSA0LjVDMSAzLjY3MTU1IDEuNjcxNTUgMyAyLjUgM1pNMjIgNS41SDYuNVYzLjVIMjJWNS41WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K" alt=""></a>
+  </div>
+</section>
+
+<section class="main">
+  <div class="issue">
+    <div class="issue-label"><p class="no">256</p><p class="t-label">Summer 2026</p></div>
+    <div class="issue-items">
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/issue/int-1.jpg" alt="Yan Lianke">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Yan Lianke</span><span class="t-h4-em h-title">The Art of Fiction No. 269</span></p>
+          <p class="t-caption h-meta">Interviewed by Jeremy Tiang</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/issue/int-2.jpg" alt="Harryette Mullen">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Harryette Mullen</span><span class="t-h4-em h-title">The Art of Poetry No. 120</span></p>
+          <p class="t-caption h-meta">Interviewed by Sonya Posmentier</p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="issue">
+    <div class="issue-label"><p class="no">255</p><p class="t-label">Spring 2026</p></div>
+    <div class="issue-items">
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/issue/int-3.jpg" alt="Darryl Pinckney">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Darryl Pinckney</span><span class="t-h4-em h-title">The Art of Nonfiction No. 15</span></p>
+          <p class="t-caption h-meta">Interviewed by Sam Needleman</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/issue/int-4.jpg" alt="Sarah Schulman">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Sarah Schulman</span><span class="t-h4-em h-title">The Art of Nonfiction No. 14</span></p>
+          <p class="t-caption h-meta">Interviewed by Parul Sehgal</p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="issue">
+    <div class="issue-label"><p class="no">254</p><p class="t-label">Winter 2025</p></div>
+    <div class="issue-items">
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/alice-oswald.jpg" alt="Alice Oswald">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Alice Oswald</span><span class="t-h4-em h-title">The Art of Poetry No. 119</span></p>
+          <p class="t-caption h-meta">Interviewed by Rachael Allen</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/helene-cixous.jpg" alt="Hélène Cixous">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Hélène Cixous</span><span class="t-h4-em h-title">The Art of Criticism No. 7</span></p>
+          <p class="t-caption h-meta">Interviewed by Alice McCrum</p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="issue">
+    <div class="issue-label"><p class="no">253</p><p class="t-label">Fall 2025</p></div>
+    <div class="issue-items">
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/maggie-nelson.jpg" alt="Maggie Nelson">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Maggie Nelson</span><span class="t-h4-em h-title">The Art of Nonfiction No. 13</span></p>
+          <p class="t-caption h-meta">Interviewed by Milo Walls</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/home/mix-weinberger.webp" alt="Eliot Weinberger">
+        <div class="txt">
+          <p class="names"><span class="t-h4 h-title">Eliot Weinberger</span><span class="t-h4-em h-title">The Art of the Essay No. 4</span></p>
+          <p class="t-caption h-meta">Interviewed by Srikanth Reddy</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<nav class="pagination t-caption" aria-label="Pagination">
+  <a href="#" class="is-current" data-hover="text-dim" aria-current="page">1</a>
+  <a href="#" data-hover="text-dim">2</a>
+  <a href="#" data-hover="text-dim">3</a>
+  <span>…</span>
+  <a href="#" data-hover="text-dim">75</a>
+</nav>
+
+<section class="archive">
+  <h2 class="t-h5">From the archive</h2>
+  <div class="archive-row">
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/james-baldwin.jpg" alt="James Baldwin">
+        <div class="txt">
+        <p class="t-label">91</p>
+          <p class="names"><span class="t-h4 h-title">James Baldwin</span><span class="t-h4-em h-title">The Art of Fiction No. 78</span></p>
+          <p class="t-caption h-meta">Interviewed by Jordan Elgrably</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/joan-didion.jpg" alt="Joan Didion">
+        <div class="txt">
+        <p class="t-label">176</p>
+          <p class="names"><span class="t-h4 h-title">Joan Didion</span><span class="t-h4-em h-title">The Art of Nonfiction No. 1</span></p>
+          <p class="t-caption h-meta">Interviewed by Hilton Als</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/truman-capote.jpg" alt="Truman Capote">
+        <div class="txt">
+        <p class="t-label">16</p>
+          <p class="names"><span class="t-h4 h-title">Truman Capote</span><span class="t-h4-em h-title">The Art of Fiction No. 17</span></p>
+          <p class="t-caption h-meta">Interviewed by Pati Hill</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <img class="img" src="../assets/interviews/stephen-king.jpg" alt="Stephen King">
+        <div class="txt">
+        <p class="t-label">178</p>
+          <p class="names"><span class="t-h4 h-title">Stephen King</span><span class="t-h4-em h-title">The Art of Fiction No. 17</span></p>
+          <p class="t-caption h-meta">Interviewed by Nathaniel Rich &amp; Christopher Lehmann-Haupt</p>
+        </div>
+      </a>
+  </div>
+</section>
+</main>
+
+<!-- Shared footer (Figma component "Footer", 1440×900) -->
+<footer class="site-footer">
+  <div class="inner">
+    <div class="newsletter">
+      <div class="fieldset">
+        <p class="t-label">What’s new?</p>
+        <p class="t-h2">Sign up for our news and announcements.</p>
+        <label class="field"><input type="email" placeholder="E-mail address"></label>
+      </div>
+      <div><a href="#" class="cta-lg" data-hover="cta-dark">Sign up</a></div>
+    </div>
+    <div class="links">
+      <div class="col"><p>About</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">About Us</a></li><li><a href="#" data-hover="text-dim-dark">Masthead</a></li><li><a href="#" data-hover="text-dim-dark">Prizes</a></li><li><a href="#" data-hover="text-dim-dark">Media Kit</a></li><li><a href="#" data-hover="text-dim-dark">Opportunities</a></li><li><a href="#" data-hover="text-dim-dark">Submissions</a></li></ul></div>
+      <div class="col"><p>More</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Authors</a></li><li><a href="#" data-hover="text-dim-dark">Audio</a></li><li><a href="#" data-hover="text-dim-dark">Bookstores</a></li><li><a href="store.html" data-hover="text-dim-dark">Shop</a></li><li><a href="#" data-hover="text-dim-dark">Events</a></li><li><a href="#" data-hover="text-dim-dark">Donate</a></li></ul></div>
+      <div class="col"><p>Connect</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Subscribe</a></li><li><a href="#" data-hover="text-dim-dark">Newsletters</a></li><li><a href="#" data-hover="text-dim-dark">Substack</a></li><li><a href="#" data-hover="text-dim-dark">Contact</a></li><li><a href="#" data-hover="text-dim-dark">Educators</a></li></ul></div>
+      <div class="col"><p>Social</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Instagram</a></li><li><a href="#" data-hover="text-dim-dark">Facebook</a></li><li><a href="#" data-hover="text-dim-dark">X</a></li><li><a href="#" data-hover="text-dim-dark">Bluesky</a></li><li><a href="#" data-hover="text-dim-dark">RSS</a></li></ul></div>
+    </div>
+  </div>
+  <p class="legal">©2026 The Paris Review. All rights reserved. &nbsp;<a href="#" data-hover="text-dim-dark">Legal</a></p>
+</footer>
+
+<script src="../js/page.js"></script>
+</body>
+</html>

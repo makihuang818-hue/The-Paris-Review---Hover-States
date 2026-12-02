@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Issue No. 256 — Quarterly</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+
+  .p-issue .t-h1 { font-family: var(--serif); font-size: 72px; line-height: 80px; font-weight: 400; }
+  .p-issue .t-h6 { font-family: var(--sans); font-size: 24px; line-height: 32px; font-weight: 500; }
+  .p-issue main { padding-bottom: var(--space-11); overflow-x: hidden; }
+  .p-issue .top { padding: var(--space-11) var(--space-06) var(--space-07); border-bottom: 1px solid var(--black); }
+  .p-issue .sections { margin-top: var(--space-11); display: flex; flex-direction: column; gap: var(--space-11); }
+  .p-issue .sec { padding: 0 var(--space-06); display: flex; flex-direction: column; gap: var(--space-09); }
+  .p-issue .sec-head { display: flex; align-items: flex-end; gap: var(--space-03); }
+  .p-issue .sec-head h2 { padding-bottom: 2px; }
+  .p-issue .view-all { border-bottom-width: 1.5px; }
+  /* article lists */
+  .p-issue .grid { display: flex; flex-wrap: wrap; gap: var(--space-09) var(--space-06); width: 1360px; }
+  .p-issue .item { width: 310px; padding-right: var(--space-04); display: flex; flex-direction: column; gap: var(--space-03); }
+  .p-issue .item .ttl { display: flex; flex-direction: column; gap: var(--space-01); }
+  /* image rows that bleed past the right edge */
+  .p-issue .row-clip { width: 1400px; overflow: hidden; }
+  .p-issue .int-row, .p-issue .art-row { display: flex; gap: var(--space-06); width: max-content; }
+  .p-issue .int-row { align-items: flex-start; }
+  .p-issue .art-row { align-items: flex-end; }
+  .p-issue .int-item, .p-issue .art-item { display: flex; flex-direction: column; gap: var(--space-03); flex-shrink: 0; }
+  .p-issue .img { position: relative; width: 100%; }
+  .p-issue .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .p-issue .txt { display: flex; flex-direction: column; gap: var(--space-01); }
+  .p-issue .int-item { width: 368px; }
+  .p-issue .int-item .img { aspect-ratio: 310 / 387; }
+  .p-issue .int-item .ttl { padding-right: var(--space-04); }
+  .p-issue .art-cover { width: 310px; } .p-issue .art-cover .img { aspect-ratio: 310 / 504; }
+  .p-issue .art-tishkoff { width: 427px; } .p-issue .art-tishkoff .img { aspect-ratio: 1000 / 974; }
+  .p-issue .art-kuo { width: 310px; } .p-issue .art-kuo .img { aspect-ratio: 637 / 1000; background: var(--off-white); }
+  .p-issue .art-kuo .img img { mix-blend-mode: darken; }
+  .p-issue .art-falapishi { width: 427px; } .p-issue .art-falapishi .img { height: 399px; }
+  /* newsletter */
+  .p-issue section.newsletter { background: var(--off-white); height: 900px; display: flex; align-items: center; justify-content: center; }
+  .p-issue .nl-wrap { width: 660px; display: flex; flex-direction: column; gap: var(--space-04); }
+  .p-issue .nl-text { display: flex; flex-direction: column; gap: var(--space-03); }
+  .p-issue .nl-field { display: block; border-bottom: 1px solid var(--black-24); padding: var(--space-03) 0; margin-bottom: var(--space-04); }
+  .p-issue .nl-field input { all: unset; width: 100%; font-family: var(--serif); font-size: 28px; line-height: 36px; color: var(--black); }
+  .p-issue .nl-field input::placeholder { color: rgba(0,0,0,.4); }
+</style>
+</head>
+<body data-page="issue" class="p-issue">
+
+<!-- Shared header (Figma component "Header", 1440×128) -->
+<header class="site-header">
+  <div class="left">
+    <a href="home.html"><img class="logo" src="../assets/logo.svg" alt="The Paris Review"></a>
+    <a href="#" class="t-label" data-hover="text-dim">Read</a>
+  </div>
+  <nav class="right t-label">
+    <a href="store.html" data-hover="text-dim">Store</a>
+    <a href="#" data-hover="text-dim">Sign in</a>
+    <a href="#" class="cta-sm" data-hover="cta">Subscribe</a>
+    <a href="#" data-hover="text-dim" aria-label="Search"><img class="icon" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTExLjUgMkMxNi43NDY3IDIgMjEgNi4yNTMzIDIxIDExLjVDMjEgMTMuODU0NiAyMC4xNDEyIDE2LjAwNzIgMTguNzIyNyAxNy42NjdMMjIuNzU0OSAyMS40MTAyTDIxLjMyNTIgMjIuOTQ5MkwxNy4xODg1IDE5LjEwNzRDMTUuNjAyNSAyMC4yOTUyIDEzLjYzMzkgMjEgMTEuNSAyMUM2LjI1MzMgMjEgMiAxNi43NDY3IDIgMTEuNUMyIDYuMjUzMyA2LjI1MzMgMiAxMS41IDJaTTExLjUgNC4wOTk2MUM3LjQxOTY1IDQuMDk5NjEgNC4wOTk2MSA3LjQxOTYgNC4wOTk2MSAxMS41QzQuMDk5NjEgMTUuNTgwNCA3LjQxOTY1IDE4LjkwMDQgMTEuNSAxOC45MDA0QzE1LjU4MDMgMTguOTAwNCAxOC45MDA0IDE1LjU4MDQgMTguOTAwNCAxMS41QzE4LjkwMDQgNy40MTk2IDE1LjU4MDQgNC4wOTk2MSAxMS41IDQuMDk5NjFaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></a>
+  </nav>
+</header>
+
+<main>
+<section class="top"><h1 class="t-h1">Quarterly</h1></section>
+<div class="sections">
+<section class="sec"><div class="sec-head"><h2 class="t-h5">Prose</h2><a href="#" class="view-all t-label" data-hover="link-underline">View All</a></div>
+<div class="grid">
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">MT</span></p><div class="meta t-caption"><p>Lucy Ellmann</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Lil Spooky</span></p><div class="meta t-caption"><p>Chad Fore</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Two Lives</span></p><div class="meta t-caption"><p>Daisy Hildyard</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">The Yellow Leaf</span></p><div class="meta t-caption"><p>Chigozie Obioma</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">The Cascades</span></p><div class="meta t-caption"><p>Daniel Saldaña París</p><p class="c-64">Translated by Cristóbal Riego</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">God’s Arrow</span></p><div class="meta t-caption"><p>Shuang Xuetao</p><p class="c-64">Translated by Jeremy Tiang</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">The Welder</span></p><div class="meta t-caption"><p>Ingeborg Bachmann</p><p class="c-64">Translated by Philip Boehm &amp; Tess Lewis</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">The House with the Mezzanine</span></p><div class="meta t-caption"><p>Dan Bevacqua</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Curtis</span></p><div class="meta t-caption"><p>Patrick Cottrell</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Sleeper Bus</span></p><div class="meta t-caption"><p>Yu Hua</p><p class="c-64">Translated by Todd Foley</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Lorelei and Athens</span></p><div class="meta t-caption"><p>Zans Brady Krohn</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Facades</span></p><div class="meta t-caption"><p>David Szalay</p></div></div>
+  <p class="t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sit amet augue eget dolor luctus efficitur eget id ante.</p>
+</a>
+</div></section>
+<section class="sec"><div class="sec-head"><h2 class="t-h5">Interviews</h2><a href="#" class="view-all t-label" data-hover="link-underline">View all</a></div>
+<div class="row-clip"><div class="int-row">
+<a href="#" class="int-item" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/int-1.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">256</p><div class="ttl"><p class="t-h4"><span class="h-title">Yan Lianke</span></p><p class="t-h4-em"><span class="h-title">The Art of Fiction No. 269</span></p></div><p class="t-caption">Interviewed by Jeremy Tiang</p></div>
+</a>
+<a href="#" class="int-item" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/int-2.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">255</p><div class="ttl"><p class="t-h4"><span class="h-title">Harryette Mullen</span></p><p class="t-h4-em"><span class="h-title">The Art of Poetry No. 120</span></p></div><p class="t-caption">Interviewed by Sonya Posmentier</p></div>
+</a>
+<a href="#" class="int-item" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/int-3.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">255</p><div class="ttl"><p class="t-h4"><span class="h-title">Darryl Pinckney</span></p><p class="t-h4-em"><span class="h-title">The Art of Nonfiction No. 15</span></p></div><p class="t-caption">Interviewed by Sam Needleman</p></div>
+</a>
+<a href="#" class="int-item" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/int-4.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">255</p><div class="ttl"><p class="t-h4"><span class="h-title">Sarah Schulman</span></p><p class="t-h4-em"><span class="h-title">The Art of Nonfiction No. 14</span></p></div><p class="t-caption">Interviewed by Parul Sehgal</p></div>
+</a>
+</div></div></section>
+<section class="newsletter">
+  <div class="nl-wrap">
+    <div class="nl-text"><p class="t-label">Redux</p><p class="t-h2">Receive poems, stories, and interviews unlocked from our archive every Sunday.</p></div>
+    <label class="nl-field"><input type="email" placeholder="E-mail address"></label>
+    <div><a href="#" class="cta-lg t-label" data-hover="cta">Sign up</a></div>
+  </div>
+</section>
+<section class="sec"><div class="sec-head"><h2 class="t-h5">Poetry</h2><a href="#" class="view-all t-label" data-hover="link-underline">View All</a></div>
+<div class="grid">
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Gloss</span></p><div class="meta t-caption"><p>Zain Baweja</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">from “Adamant!”</span></p><div class="meta t-caption"><p>Jean Day</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Boatman</span></p><div class="meta t-caption"><p>Tran Hang My</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Yellow Striped Pajamas</span></p><div class="meta t-caption"><p>Shamsher Bahadur Singh</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Fountain</span></p><div class="meta t-caption"><p>Hannah Piette</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Nijinsky Dancing</span></p><div class="meta t-caption"><p>Hannah Piette</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Playing and Reality</span></p><div class="meta t-caption"><p>Hannah Piette</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Poetry and Madness</span></p><div class="meta t-caption"><p>Hannah Piette</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Deadheads in the Dark</span></p><div class="meta t-caption"><p>Patrick Cottrell</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Ralph Lauren</span></p><div class="meta t-caption"><p>Katana Smith</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Memory of a Three-Year-Old</span></p><div class="meta t-caption"><p>Nakahara Chuya</p><p class="c-64">Translated by Jeffrey Angles</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Early Summer</span></p><div class="meta t-caption"><p>Nakahara Chuya</p><p class="c-64">Translated by Jeffrey Angles</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">On Albrecht Dürer’s Engraving Saint Eustace</span></p><div class="meta t-caption"><p>Inger Christensen</p><p class="c-64">Translated by Denise Newman</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Epilogue</span></p><div class="meta t-caption"><p>Enrique Lihn</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">Public Domain</span></p><div class="meta t-caption"><p>Rachel Lapides</p></div></div>
+</a>
+<a href="#" class="item" data-hover="title-underline">
+  <div class="ttl"><p class="t-label">256</p><p class="t-h4"><span class="h-title">My Fortune</span></p><div class="meta t-caption"><p>Joyelle McSweeney</p></div></div>
+</a>
+</div></section>
+<section class="sec"><div class="sec-head"><h2 class="t-h5">Art</h2><a href="#" class="view-all t-label" data-hover="link-underline">View all</a></div>
+<div class="row-clip"><div class="art-row">
+<a href="#" class="art-item art-cover" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/art-cover.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">256</p><p class="t-h6"><span class="h-title">Issue No. 256 Cover</span></p><p class="t-caption">Alex Da Corte</p></div>
+</a>
+<a href="#" class="art-item art-tishkoff" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/art-tishkoff.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">256</p><p class="t-h6"><span class="h-title">Beginning of a Poem</span></p><p class="t-caption">Hannah Tishkoff</p></div>
+</a>
+<a href="#" class="art-item art-kuo" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/art-kuo.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">256</p><p class="t-h6"><span class="h-title">Places</span></p><p class="t-caption">Andrew Kuo</p></div>
+</a>
+<a href="#" class="art-item art-falapishi" data-hover="title-underline">
+  <div class="img"><img src="../assets/issue/art-falapishi.jpg" alt=""></div>
+  <div class="txt"><p class="t-label">256</p><p class="t-h6"><span class="h-title">Dreams</span></p><p class="t-caption">Hadi Falapishi</p></div>
+</a>
+</div></div></section>
+</div>
+</main>
+
+<!-- Shared footer (Figma component "Footer", 1440×900) -->
+<footer class="site-footer">
+  <div class="inner">
+    <div class="newsletter">
+      <div class="fieldset">
+        <p class="t-label">What’s new?</p>
+        <p class="t-h2">Sign up for our news and announcements.</p>
+        <label class="field"><input type="email" placeholder="E-mail address"></label>
+      </div>
+      <div><a href="#" class="cta-lg" data-hover="cta-dark">Sign up</a></div>
+    </div>
+    <div class="links">
+      <div class="col"><p>About</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">About Us</a></li><li><a href="#" data-hover="text-dim-dark">Masthead</a></li><li><a href="#" data-hover="text-dim-dark">Prizes</a></li><li><a href="#" data-hover="text-dim-dark">Media Kit</a></li><li><a href="#" data-hover="text-dim-dark">Opportunities</a></li><li><a href="#" data-hover="text-dim-dark">Submissions</a></li></ul></div>
+      <div class="col"><p>More</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Authors</a></li><li><a href="#" data-hover="text-dim-dark">Audio</a></li><li><a href="#" data-hover="text-dim-dark">Bookstores</a></li><li><a href="store.html" data-hover="text-dim-dark">Shop</a></li><li><a href="#" data-hover="text-dim-dark">Events</a></li><li><a href="#" data-hover="text-dim-dark">Donate</a></li></ul></div>
+      <div class="col"><p>Connect</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Subscribe</a></li><li><a href="#" data-hover="text-dim-dark">Newsletters</a></li><li><a href="#" data-hover="text-dim-dark">Substack</a></li><li><a href="#" data-hover="text-dim-dark">Contact</a></li><li><a href="#" data-hover="text-dim-dark">Educators</a></li></ul></div>
+      <div class="col"><p>Social</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Instagram</a></li><li><a href="#" data-hover="text-dim-dark">Facebook</a></li><li><a href="#" data-hover="text-dim-dark">X</a></li><li><a href="#" data-hover="text-dim-dark">Bluesky</a></li><li><a href="#" data-hover="text-dim-dark">RSS</a></li></ul></div>
+    </div>
+  </div>
+  <p class="legal">©2026 The Paris Review. All rights reserved. &nbsp;<a href="#" data-hover="text-dim-dark">Legal</a></p>
+</footer>
+
+<script src="../js/page.js"></script>
+</body>
+</html>

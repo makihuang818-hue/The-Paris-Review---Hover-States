@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Home</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  /* ---------- Home: header (separate wordmark row + nav row) ---------- */
+  .p-home .wordmark-row { height: 128px; padding: var(--space-04) var(--space-06); border-bottom: 1px solid var(--black); display: flex; align-items: center; justify-content: space-between; background: var(--white); }
+  .p-home .wordmark-row .wordmark { width: 543px; height: 38px; }
+  .p-home .wordmark-row .logo { width: 48px; height: 48px; }
+  .p-home .site-header .left { height: 48px; }
+
+  /* ---------- Shared bits ---------- */
+  .p-home .sec { padding: var(--space-11) var(--space-06); display: flex; flex-direction: column; gap: var(--space-09); }
+  .p-home .sec-head { display: flex; align-items: flex-end; gap: var(--space-03); }
+  .p-home .view-all { display: inline-block; margin-bottom: 2px; border-bottom: 1px solid currentColor; }
+  .p-home .row { display: flex; gap: var(--space-06); align-items: flex-start; width: 1360px; }
+  .p-home .row > * { flex: 1 0 0; min-width: 0; }
+  .p-home .item { display: flex; flex-direction: column; gap: var(--space-04); }
+  .p-home .item .text { display: flex; flex-direction: column; gap: var(--space-04); padding-right: var(--space-04); }
+  .p-home .item .head { display: flex; flex-direction: column; gap: var(--space-02); }
+  .p-home .tags { display: flex; gap: var(--space-03); align-items: flex-start; }
+  .p-home .meta { display: flex; gap: var(--space-02); }
+  .p-home .meta.g12 { gap: 12px; }
+  .p-home .quote { text-indent: -0.45em; }
+  .p-home .img { object-fit: cover; }
+  .p-home .stack { display: flex; flex-direction: column; gap: var(--space-07); }
+
+  /* ---------- Hero ---------- */
+  .p-home .hero { display: flex; gap: var(--space-06); align-items: flex-start; padding: var(--space-11) var(--space-06); border-bottom: 1px solid var(--black); }
+  .p-home .hero .text { width: 892px; flex-shrink: 0; display: flex; flex-direction: column; gap: var(--space-09); }
+  .p-home .hero .text .t-h2 { width: 660px; text-indent: -0.45em; }
+  .p-home .hero .tt { width: 309px; border-top: 1px solid var(--black); padding-top: var(--space-04); display: flex; flex-direction: column; gap: var(--space-02); }
+  .p-home .hero .tt .tags { gap: 12px; }
+  .p-home .hero .hero-link { display: inline; }
+  .p-home .hero .img { flex: 1 0 0; min-width: 0; height: 642px; width: 100%; }
+
+  /* ---------- From the latest issue ---------- */
+  .p-home .sec.issue { border-top: 1px solid var(--black); }
+
+  /* ---------- Subscribe banner ---------- */
+  .p-home .sub { border-top: 1px solid var(--black); padding: var(--space-11) 215px; display: flex; flex-direction: column; gap: var(--space-11); }
+  .p-home .sub .title { padding: 0 175px; }
+  .p-home .sub .t-h2 em { font-style: italic; }
+  .p-home .toc-wrap { display: flex; gap: var(--space-06); align-items: flex-start; }
+  .p-home .toc-col { width: 485px; display: flex; flex-direction: column; gap: var(--space-09); }
+  .p-home .toc { display: flex; flex-direction: column; gap: var(--space-04); }
+  .p-home .toc .group { display: flex; align-items: flex-start; text-transform: uppercase; }
+  .p-home .toc .label { width: 134px; text-align: right; margin-right: 40px; }
+  .p-home .toc ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-01); white-space: nowrap; }
+  .p-home .ctas { padding-left: 175px; display: flex; align-items: center; gap: var(--space-05); }
+  .p-home .cover { position: relative; width: 352px; height: 548px; flex-shrink: 0; }
+  .p-home .cover .bg { position: absolute; inset: 0; overflow: hidden; }
+  .p-home .cover .bg img { position: absolute; max-width: none; width: 106.59%; height: 104.05%; left: -6.59%; top: -4.05%; }
+  .p-home .cover .front { position: absolute; left: 2px; top: 0; width: 327px; height: 529px; object-fit: cover; }
+
+  /* ---------- Newsletter ---------- */
+  .p-home .nl { background: var(--off-white); height: 900px; display: flex; align-items: center; justify-content: center; }
+  .p-home .nl .wrap { width: 660px; display: flex; flex-direction: column; gap: var(--space-07); align-items: flex-start; }
+  .p-home .nl .tf { width: 100%; display: flex; flex-direction: column; gap: var(--space-04); }
+  .p-home .nl .copy { display: flex; flex-direction: column; gap: var(--space-03); }
+  .p-home .nl .field { display: block; border-bottom: 1px solid var(--black-24); padding: var(--space-03) 0; }
+  .p-home .nl .field input { all: unset; width: 100%; font-family: var(--serif); font-size: 28px; line-height: 36px; color: var(--black); }
+  .p-home .nl .field input::placeholder { color: var(--black-64); }
+
+  /* ---------- Today's Mix ---------- */
+  .p-home .mix .text.tight { gap: var(--space-03); }
+  .p-home .mix .icon { width: 24px; height: 24px; }
+
+  /* ---------- Collections ---------- */
+  .p-home .collections { background: var(--white); }
+  .p-home .coll-card { width: 1360px; height: 820px; padding: var(--space-06); display: flex; flex-direction: column; justify-content: flex-end; color: var(--white); overflow: hidden; }
+  .p-home .coll-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .p-home .coll-card .grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0) 50%); }
+  .p-home .coll-card .h-content { display: flex; flex-direction: column; gap: var(--space-02); }
+
+  /* ---------- Shop ---------- */
+  .p-home .shop { background: var(--off-white); height: 900px; padding: var(--space-08) 0 var(--space-07) 40px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .p-home .shop .copy { padding: 0 350px; display: flex; flex-direction: column; gap: 24px; }
+  .p-home .shop .prods { display: flex; gap: 40px; align-items: flex-end; }
+  .p-home .shop .prods a { flex-shrink: 0; }
+  .p-home .shop .prods img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Event ---------- */
+  .p-home .event { position: relative; height: 900px; padding: 58px var(--space-06) 0; display: flex; flex-direction: column; gap: var(--space-07); align-items: flex-start; color: var(--white); background: linear-gradient(to bottom, #1a1a1a, #202020); overflow: hidden; }
+  .p-home .event > img { position: absolute; top: 0; left: 37.47%; width: 62.53%; height: 100%; max-width: none; }
+  .p-home .event .wrap { position: relative; display: flex; flex-direction: column; gap: var(--space-04); width: 660px; }
+  .p-home .event .ttl { display: flex; flex-direction: column; gap: var(--space-03); }
+  .p-home .event [data-hover] { position: relative; }
+</style>
+</head>
+<body data-page="home" class="p-home">
+
+<!-- Wordmark row (Figma "Logo", 1440×128) -->
+<div class="wordmark-row">
+  <a href="home.html" aria-label="The Paris Review"><img class="wordmark" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjU0MyIgaGVpZ2h0PSIzOCIgdmlld0JveD0iMCAwIDU0MyAzOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IkxvZ28iPgo8cGF0aCBpZD0iTG9nb18yIiBkPSJNMTIuNTA0OCAzNi42OTM4VjYuMTc1SDBWMC4xMTg3NUgzMi4yMTk1VjYuMTc1SDE5LjQ4OTRWMzYuNjkzOEgxMi41MDQ4Wk0zOS45OTI3IDM2LjY5MzhWMC4xMTg3NUg0Ni45Nzc0VjE1LjA4MTNINjQuNDM5VjAuMTE4NzVINzEuNDIzN1YzNi42OTM4SDY0LjQzOVYyMS4wMTg4SDQ2Ljg2NDdWMzYuNjkzOEgzOS45OTI3Wk0xMDcuMzYxIDM2LjY5MzhIODAuOTk5NFYwLjExODc1SDEwNi45MVY2LjE3NUg4Ny44NzE0VjE1LjA4MTNIMTAyLjg1NVYyMS4wMTg4SDg3Ljg3MTRWMzAuNjM3NUgxMDcuMzYxVjM2LjY5MzhaTTE1MS4wNzEgMzYuNjkzOEgxNDQuMDg3VjAuMTE4NzVIMTU4LjE2OEMxNjcuMTgxIDAuMTE4NzUgMTcyLjM2MyA0LjUxMjUgMTcyLjM2MyAxMi4xMTI1QzE3Mi4zNjMgMTMuODkzOCAxNzIuMDI1IDE1LjU1NjIgMTcxLjQ2MiAxNy4yMTg4QzE3MC43ODYgMTguNjQzNyAxNjkuODg1IDE5Ljk1IDE2OC42NDUgMjEuMDE4OEMxNjcuMjk0IDIyLjA4NzUgMTY1LjgyOSAyMi45MTg4IDE2NC4xMzkgMjMuMzkzOEMxNjIuMjI0IDIzLjk4NzUgMTYwLjE5NiAyNC4yMjUgMTU4LjA1NiAyNC4yMjVIMTUwLjk1OUwxNTEuMDcxIDM2LjY5MzhaTTE1MS4wNzEgNS45Mzc1VjE4LjE2ODdIMTU3Ljk0M0MxNjAuNTM0IDE4LjE2ODcgMTYyLjQ0OSAxNy42OTM4IDE2My42ODkgMTYuNjI1QzE2NC45MjggMTUuNTU2MiAxNjUuNjA0IDEzLjg5MzggMTY1LjQ5MSAxMi4xMTI1QzE2NS42MDQgMTAuMzMxMyAxNjQuOTI4IDguNjY4NzUgMTYzLjY4OSA3LjZDMTYxLjk5OSA2LjQxMjUgMTU5Ljk3MSA1LjgxODc1IDE1Ny45NDMgNi4wNTYyNUwxNTEuMDcxIDUuOTM3NVpNMTgwLjAyNCAzNi42OTM4SDE3Mi45MjZMMTg3LjIzNCAwLjExODc1SDE5NS4wMDdMMjA5LjQyNyAzNi42OTM4SDIwMS45OTJMMTk4LjQ5OSAyNy42Njg3SDE4My40MDNMMTgwLjAyNCAzNi42OTM4Wk0xOTAuODM5IDguMzEyNUwxODUuNjU2IDIyLjA4NzVIMTk2LjQ3MUwxOTEuMTc3IDguNDMxMjVMMTkwLjgzOSA4LjMxMjVaTTIyMy4xNzEgMzYuNjkzOEgyMTYuMjk5VjAuMTE4NzVIMjMyLjI5NkMyMzYuNjg5IDAuMTE4NzUgMjQwLjA2OSAxLjE4NzUgMjQyLjQzNSAzLjIwNjI1QzI0My41NjEgNC4xNTYyNSAyNDQuMzUgNS4zNDM3NSAyNDQuOTEzIDYuNzY4NzVDMjQ1LjQ3NyA4LjE5Mzc1IDI0NS44MTUgOS44NTYyNSAyNDUuNzAyIDExLjRDMjQ1LjgxNSAxMy43NzUgMjQ0LjkxMyAxNi4xNSAyNDMuNDQ5IDE3LjkzMTJDMjQxLjk4NCAxOS40NzUgMjQwLjA2OSAyMC41NDM4IDIzNy45MjkgMjAuNzgxMkMyMzkuNzMxIDIxLjAxODcgMjQxLjMwOCAyMS44NSAyNDIuNTQ4IDIzLjI3NUMyNDMuNjc0IDI0LjcgMjQ0LjM1IDI2LjQ4MTIgMjQ0LjQ2MyAyOC4zODEzQzI0NC45MTMgMzMuNjA2MyAyNDUuMDI2IDM1LjYyNSAyNDYuMjY1IDM2LjkzMTJIMjM5LjA1NUMyMzguMzc5IDM1Ljk4MTIgMjM3LjkyOSAzMy42MDYzIDIzNy41OTEgMjkuMzMxM0MyMzcuNTkxIDI3LjY2ODggMjM3LjAyNyAyNi4wMDYzIDIzNS45MDEgMjQuODE4OEMyMzQuNjYyIDIzLjc1IDIzMy4wODQgMjMuMjc1IDIzMS4zOTUgMjMuMzkzOEgyMjMuMDU4TDIyMy4xNzEgMzYuNjkzOFpNMjIzLjE3MSA1LjkzNzVWMTcuNDU2M0gyMzEuMjgyQzIzMy44NzMgMTcuNDU2MyAyMzUuNjc2IDE2Ljk4MTMgMjM2LjkxNSAxNi4xNUMyMzguMTU0IDE1LjA4MTMgMjM4LjgzIDEzLjUzNzUgMjM4LjcxNyAxMS44NzVDMjM4LjgzIDEwLjIxMjUgMjM4LjE1NCA4LjY2ODc1IDIzNi45MTUgNy42QzIzNS4yMjUgNi40MTI1IDIzMy4zMSA1LjkzNzUgMjMxLjI4MiA2LjA1NjI1TDIyMy4xNzEgNS45Mzc1Wk0yNTUuMDUyIDM2LjY5MzhIMjYyLjAzN1YwLjExODc1SDI1NS4wNTJWMzYuNjkzOFpNMjc1Ljg5NCAyNC4xMDYyQzI3Ni4xMTkgMjkuODA2MiAyODAuMTc0IDMyLjMgMjg1LjEzMSAzMi4zQzI4OS41MjUgMzIuMyAyOTIuMzQxIDMwLjUxODggMjkyLjM0MSAyNy40MzEyQzI5Mi4zNDEgMjQuNyAyOTAuMjAxIDIzLjYzMTMgMjg2LjQ4MyAyMi44TDI3OS43MjQgMjEuNDkzN0MyNzQuMjA0IDIwLjQyNSAyNzAuMzczIDE3LjMzNzUgMjcwLjM3MyAxMS4yODEyQzI3MC4zNzMgNC4zOTM3NSAyNzUuNTU2IDAgMjgzLjg5MiAwQzI5My4xMyAwIDI5OC40MjUgNC45ODc1IDI5OC41MzcgMTMuMDYyNUwyOTIuMTE2IDEzLjNDMjkxLjg5MSA4LjMxMjUgMjg4LjczNiA1LjcgMjgzLjg5MiA1LjdDMjc5LjcyNCA1LjcgMjc3LjM1OCA3LjYgMjc3LjM1OCAxMC44MDYzQzI3Ny4zNTggMTMuNDE4OCAyNzkuMTYxIDE0LjM2ODggMjgyLjQyOCAxNS4wODEzTDI4OC45NjIgMTYuMjY4OEMyOTUuOTQ2IDE3LjU3NSAyOTkuMjEzIDIxLjAxODggMjk5LjIxMyAyNi45NTYzQzI5OS4yMTMgMzQuMiAyOTMuMjQzIDM4IDI4NS4yNDQgMzhDMjc2LjExOSAzOCAyNjkuNTg1IDMzLjEzMTIgMjY5LjU4NSAyNC4zNDM4TDI3NS44OTQgMjQuMTA2MlpNMzQxLjc5NyAzNi42OTM4SDMzNC45MjVWMC4xMTg3NUgzNTAuOTIyQzM1NS4zMTYgMC4xMTg3NSAzNTguNjk1IDEuMTg3NSAzNjEuMDYxIDMuMjA2MjVDMzYyLjE4OCA0LjE1NjI1IDM2Mi45NzYgNS4zNDM3NSAzNjMuNTQgNi43Njg3NUMzNjQuMTAzIDguMTkzNzUgMzY0LjQ0MSA5Ljg1NjI1IDM2NC4zMjggMTEuNEMzNjQuNDQxIDEzLjc3NSAzNjMuNTQgMTYuMTUgMzYyLjA3NSAxNy45MzEyQzM2MC42MTEgMTkuNDc1IDM1OC42OTUgMjAuNTQzOCAzNTYuNTU1IDIwLjc4MTJDMzU4LjM1NyAyMS4wMTg3IDM1OS45MzUgMjEuODUgMzYxLjE3NCAyMy4yNzVDMzYyLjMgMjQuNyAzNjIuOTc2IDI2LjQ4MTIgMzYzLjA4OSAyOC4zODEzQzM2My41NCAzMy42MDYzIDM2My42NTIgMzUuNjI1IDM2NC44OTEgMzYuOTMxMkgzNTcuNjgyQzM1Ny4wMDYgMzUuOTgxMiAzNTYuNTU1IDMzLjYwNjMgMzU2LjIxNyAyOS4zMzEzQzM1Ni4yMTcgMjcuNjY4OCAzNTUuNjU0IDI2LjAwNjMgMzU0LjUyNyAyNC44MTg4QzM1My4yODggMjMuNzUgMzUxLjcxMSAyMy4yNzUgMzUwLjAyMSAyMy4zOTM4SDM0MS42ODRMMzQxLjc5NyAzNi42OTM4Wk0zNDEuNzk3IDUuOTM3NVYxNy40NTYzSDM0OS45MDhDMzUyLjQ5OSAxNy40NTYzIDM1NC4zMDIgMTYuOTgxMyAzNTUuNTQxIDE2LjE1QzM1Ni43OCAxNS4wODEzIDM1Ny40NTYgMTMuNTM3NSAzNTcuMzQ0IDExLjg3NUMzNTcuNDU2IDEwLjIxMjUgMzU2Ljc4IDguNjY4NzUgMzU1LjU0MSA3LjZDMzUzLjg1MSA2LjQxMjUgMzUxLjkzNiA1LjkzNzUgMzQ5LjkwOCA2LjA1NjI1TDM0MS43OTcgNS45Mzc1Wk0zOTkuMDI2IDM2LjY5MzhIMzcyLjU1MlYwLjExODc1SDM5OC40NjNWNi4xNzVIMzc5LjQyNFYxNS4wODEzSDM5NC40MDdWMjEuMDE4OEgzNzkuNDI0VjMwLjYzNzVIMzk5LjAyNlYzNi42OTM4Wk00MTguNzQxIDM2LjY5MzhMNDA0Ljg4NCAwLjExODc1SDQxMi4yMDdMNDIyLjY4NCAyNy45MDYySDQyMi45MDlMNDMzLjI3MyAwLjExODc1SDQ0MC4yNThMNDI2LjI4OSAzNi42OTM4SDQxOC43NDFaTTQ0Ni45MDUgMzYuNjkzOEg0NTMuODg5VjAuMTE4NzVINDQ2LjkwNVYzNi42OTM4Wk00OTAuMDUyIDM2LjY5MzhINDYzLjU3OFYwLjExODc1SDQ4OS40ODlWNi4xNzVINDcwLjQ1VjE1LjA4MTNINDg1LjQzM1YyMS4wMTg4SDQ3MC40NVYzMC42Mzc1SDQ5MC4wNTJWMzYuNjkzOFpNNTI5LjU5NCAyNy4wNzVINTI5LjgxOUw1MzYuMjQxIDAuMTE4NzVINTQzTDUzMy44NzUgMzYuNjkzOEg1MjYuMTAyTDUxOS40NTUgMTAuMzMxM0g1MTkuMjNMNTEyLjQ3IDM2LjY5MzhINTA0LjgxTDQ5NS42ODUgMC4xMTg3NUg1MDIuNjY5TDUwOS4yMDMgMjcuMDc1SDUwOS40MjlMNTE2LjMwMSAwLjExODc1SDUyMi43MjJMNTI5LjU5NCAyNy4wNzVaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt="The Paris Review"></a>
+  <a href="home.html" aria-label="The Paris Review home"><img class="logo" src="../assets/logo.svg" alt=""></a>
+</div>
+
+<!-- Nav row (Figma "Header", no logo on Home) -->
+<header class="site-header">
+  <div class="left">
+    <a href="#" class="t-label" data-hover="text-dim">Read</a>
+  </div>
+  <nav class="right t-label">
+    <a href="store.html" data-hover="text-dim">Store</a>
+    <a href="#" data-hover="text-dim">Sign in</a>
+    <a href="#" class="cta-sm" data-hover="cta">Subscribe</a>
+    <a href="#" data-hover="text-dim" aria-label="Search"><img class="icon" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTExLjUgMkMxNi43NDY3IDIgMjEgNi4yNTMzIDIxIDExLjVDMjEgMTMuODU0NiAyMC4xNDEyIDE2LjAwNzIgMTguNzIyNyAxNy42NjdMMjIuNzU0OSAyMS40MTAyTDIxLjMyNTIgMjIuOTQ5MkwxNy4xODg1IDE5LjEwNzRDMTUuNjAyNSAyMC4yOTUyIDEzLjYzMzkgMjEgMTEuNSAyMUM2LjI1MzMgMjEgMiAxNi43NDY3IDIgMTEuNUMyIDYuMjUzMyA2LjI1MzMgMiAxMS41IDJaTTExLjUgNC4wOTk2MUM3LjQxOTY1IDQuMDk5NjEgNC4wOTk2MSA3LjQxOTYgNC4wOTk2MSAxMS41QzQuMDk5NjEgMTUuNTgwNCA3LjQxOTY1IDE4LjkwMDQgMTEuNSAxOC45MDA0QzE1LjU4MDMgMTguOTAwNCAxOC45MDA0IDE1LjU4MDQgMTguOTAwNCAxMS41QzE4LjkwMDQgNy40MTk2IDE1LjU4MDQgNC4wOTk2MSAxMS41IDQuMDk5NjFaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="text">
+      <p class="t-h2">“Not alone in the gastrouse desert. We are looking at the caribous out in the water swimming around. We want to go in the ocean along the dunes.”</p>
+      <div class="tt">
+        <div class="tags t-label"><span>Poetry</span><span>44</span></div>
+        <div>
+          <p class="t-h4"><a href="#" class="hero-link" data-hover="title-underline"><span class="h-title">Ho Ho Ho Caribou</span></a></p>
+          <p class="t-body-em">Joseph Ceravolo</p>
+        </div>
+      </div>
+    </div>
+    <img class="img" src="../assets/home/hero.jpg" alt="">
+  </section>
+
+  <!-- The latest from the Daily -->
+  <section class="sec daily">
+    <div class="sec-head">
+      <h2 class="t-h5">The latest from the Daily</h2>
+      <a href="#" class="t-label view-all" data-hover="text-dim">View all</a>
+    </div>
+    <div class="row">
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text">
+          <div class="head">
+            <p class="t-label">Dispatch</p>
+            <p class="t-h4 h-title">A City Bigger Than a Bomb: Dispatch from Beirut</p>
+            <div class="meta g12 t-caption"><span>Jacob Russell</span><span class="h-meta">Jul 15</span></div>
+          </div>
+          <p class="t-body-sm quote">“For almost a year after October 7, Israel’s war with Lebanon remained an oddly prim, choreographed conflict on the ...</p>
+        </div>
+        <img class="img" src="../assets/home/daily-beirut.jpg" alt="" style="width:252px;height:168px">
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text">
+          <div class="head">
+            <div class="tags t-label"><span>Document</span></div>
+            <p class="t-h4 h-title">Making of a Poem: Zain Baweja on “Gloss”</p>
+            <div class="meta t-caption"><span>Zain Baweja</span><span class="h-meta">Jul 14</span></div>
+          </div>
+          <p class="t-body-sm quote">“I am increasingly dissatisfied with the postcolonial notion of “hybrid” identity, by which the poem is a composite of two things at once…”</p>
+        </div>
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text">
+          <div class="head">
+            <div class="tags t-label"><span>Criticism</span></div>
+            <p class="t-h4 h-title">The Hydration-Break World Cup</p>
+            <div class="meta t-caption"><span>Jonathan Wilson</span><span class="h-meta">Jul 10</span></div>
+          </div>
+        </div>
+        <img class="img" src="../assets/home/daily-worldcup.jpg" alt="" style="width:252px;height:190px">
+      </a>
+    </div>
+  </section>
+
+  <!-- From the latest issue -->
+  <section class="sec issue">
+    <div class="sec-head">
+      <h2 class="t-h5">From the latest issue</h2>
+      <a href="issue.html" class="t-label view-all" data-hover="text-dim">View all</a>
+    </div>
+    <div class="row">
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text">
+          <div class="head">
+            <div class="tags t-label"><span>Interview</span></div>
+            <div>
+              <p class="t-h4 h-title">Harryette Mullen</p>
+              <p class="t-h4-em h-title">The Art of Poetry No. 120</p>
+            </div>
+            <p class="t-caption h-meta">Interviewed by Sonya Posmentier</p>
+          </div>
+          <img class="img" src="../assets/issue/int-2.jpg" alt="" style="width:251px;height:314px">
+        </div>
+      </a>
+      <div class="stack">
+        <a href="#" class="item" data-hover="title-underline">
+          <div class="text">
+            <div class="head">
+              <div class="tags t-label"><span>Prose</span></div>
+              <div>
+                <p class="t-h4 h-title">The Yellow Leaf</p>
+                <p class="t-body-sm-em">Chigozie Obioma</p>
+              </div>
+            </div>
+            <p class="t-body-sm quote">“He could tell she knew he was watching, for there was an uneasiness to her stride and to how she gripped her handbag ...</p>
+          </div>
+        </a>
+        <a href="#" class="item" data-hover="title-underline">
+          <div class="text">
+            <div class="head">
+              <div class="tags t-label"><span>Prose</span></div>
+              <div>
+                <p class="t-h4 h-title">The Cascades</p>
+                <p class="t-body-sm-em">Daniel Saldaña París</p>
+              </div>
+              <p class="t-caption h-meta">Translated by Cristóbal Riego</p>
+            </div>
+            <p class="t-body-sm quote">“I have been dreaming about her, that trip, those games, for twenty-five years. Sometimes I wake up at dawn, thirsty, with a discomfort I can’t place.</p>
+          </div>
+        </a>
+      </div>
+      <div class="stack">
+        <a href="#" class="item" data-hover="title-underline">
+          <div class="text">
+            <div class="head">
+              <div class="tags t-label"><span>Poetry</span></div>
+              <div>
+                <p class="t-h4 h-title">Yellow Striped Pajamas</p>
+                <p class="t-body-sm-em">Shamsher Bahadur Singh</p>
+              </div>
+              <p class="t-caption h-meta">Translated by Arvind Krishna Mehrotra</p>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="item" data-hover="title-underline">
+          <div class="text">
+            <div class="head">
+              <div class="tags t-label"><span>Poetry</span></div>
+              <div>
+                <p class="t-h4 h-title">Fountain</p>
+                <p class="t-body-sm-em">Hannah Piette</p>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="item" data-hover="title-underline">
+          <div class="text">
+            <div class="head">
+              <div class="tags t-label"><span>Poetry</span></div>
+              <div>
+                <p class="t-h4 h-title">Deadheads in the Dark</p>
+                <p class="t-body-sm-em">Frederick Seidel</p>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe banner -->
+  <section class="sub">
+    <div class="title">
+      <h2 class="t-h2">Subscribe to <em>The Paris Review</em> and unlock the latest issue.</h2>
+    </div>
+    <div class="toc-wrap">
+      <div class="toc-col">
+        <div class="toc t-caption">
+          <div class="group">
+            <p class="label">Prose</p>
+            <ul>
+              <li><a href="#" data-hover="text-dim">Shuang Xuetao</a></li>
+              <li><a href="#" data-hover="text-dim">Lucy Ellmann</a></li>
+              <li><a href="#" data-hover="text-dim">Daniel Saldaña Paris</a></li>
+              <li><a href="#" data-hover="text-dim">Chad Fore</a></li>
+              <li><a href="#" data-hover="text-dim">Daily Hildyard</a></li>
+              <li><a href="#" data-hover="text-dim">Chigozie Obioma</a></li>
+            </ul>
+          </div>
+          <div class="group">
+            <p class="label">Interviews</p>
+            <ul>
+              <li><a href="#" data-hover="text-dim">Harryette Mullen</a></li>
+              <li><a href="#" data-hover="text-dim">Yan Lianke</a></li>
+            </ul>
+          </div>
+          <div class="group">
+            <p class="label">Poetry</p>
+            <ul>
+              <li><a href="#" data-hover="text-dim">Jean Day</a></li>
+              <li><a href="#" data-hover="text-dim">Zain Baweja</a></li>
+              <li><a href="#" data-hover="text-dim">Hannah Piette</a></li>
+              <li><a href="#" data-hover="text-dim">Katana Smith</a></li>
+              <li><a href="#" data-hover="text-dim">Shamsher Bahadur Singh</a></li>
+              <li><a href="#" data-hover="text-dim">Frederick Seidel</a></li>
+              <li><a href="#" data-hover="text-dim">Tran Hang My</a></li>
+            </ul>
+          </div>
+          <div class="group">
+            <p class="label">Art</p>
+            <ul>
+              <li><a href="#" data-hover="text-dim">Andrew Kuo</a></li>
+              <li><a href="#" data-hover="text-dim">Hadi Falapishi</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ctas t-label">
+          <a href="#" class="cta-lg" data-hover="cta">Subscribe now</a>
+          <a href="issue.html" data-hover="link-underline">Purchase the Issue</a>
+        </div>
+      </div>
+      <div class="cover">
+        <div class="bg"><img src="../assets/home/issue-cover-bg.webp" alt=""></div>
+        <img class="front" src="../assets/home/issue-cover.jpg" alt="The Paris Review, latest issue">
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="nl">
+    <div class="wrap">
+      <div class="tf">
+        <div class="copy">
+          <p class="t-label">Weekly</p>
+          <p class="t-h2">An overview of what’s new on the Daily to your inbox every Friday</p>
+        </div>
+        <label class="field"><input type="email" placeholder="E-mail address"></label>
+      </div>
+      <a href="#" class="cta-lg t-label" data-hover="cta">Sign up</a>
+    </div>
+  </section>
+
+  <!-- Today's Mix -->
+  <section class="sec mix">
+    <div class="sec-head">
+      <h2 class="t-h5">Today’s Mix</h2>
+    </div>
+    <div class="row">
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text">
+          <div class="head">
+            <div class="tags t-label"><span>Criticism</span></div>
+            <p class="t-h4 h-title">A Short Defense of Sports Clichés</p>
+            <div class="meta t-caption"><span>Isabella Cacdac Ampil</span><span class="h-meta">Jun 26, 2026</span></div>
+          </div>
+        </div>
+        <img class="img" src="../assets/home/mix-sports.jpg" alt="" style="width:252px;height:168px">
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text tight">
+          <div class="head">
+            <div class="tags t-label"><img class="icon" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29ucyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTExLjkyMDkgMkMxOC4wMjU5IDIuMDAwMDYgMjEuOTAwMiA3LjE5ODg3IDIxLjkwMDQgMTEuNTA1OVYyMS45NTYxSDE1VjEyLjU1NTdIMjBWMTEuNTA1OUMxOS45OTk5IDguMTQyOTggMTYuODc0MyAzLjkwMDQ1IDExLjkyMDkgMy45MDAzOUM3LjAzMDI3IDMuOTAwMzkgMy45MDA1NCA4LjEzODYzIDMuOTAwMzkgMTEuNTA1OVYxMi41NTU3SDguOTAwMzlWMjEuOTU2MUgyVjExLjUwNTlDMi4wMDAxNCA3LjIwMzE4IDUuODcwNTUgMiAxMS45MjA5IDJaTTMuOTAwMzkgMjAuMDU1N0g3VjE0LjQ1NjFIMy45MDAzOVYyMC4wNTU3Wk0xNi45MDA0IDIwLjA1NTdIMjBWMTQuNDU2MUgxNi45MDA0VjIwLjA1NTdaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span>Inside the Issue</span></div>
+            <p class="t-h4 h-title">I Don’t Do Innocents</p>
+            <div class="meta g12 t-caption"><span>Anne Carson</span><span class="h-meta">Mar 4, 2026</span></div>
+          </div>
+        </div>
+        <img class="img" src="../assets/home/mix-carson.jpg" alt="" style="width:252px;height:315px">
+      </a>
+      <a href="#" class="item" data-hover="title-underline">
+        <div class="text" style="gap:var(--space-02)">
+          <div class="tags t-label"><span>Interviews</span></div>
+          <div>
+            <p class="t-h4 h-title">Eliot Weinberger</p>
+            <p class="t-h4-em h-title">The Art of the Essay No. 4</p>
+          </div>
+        </div>
+        <p class="t-body-em quote" style="font-style:normal">“Except for my less than two years at Stony Brook, I’ve never been in any scene or community, ever.”</p>
+        <img class="img" src="../assets/home/mix-weinberger.webp" alt="" style="width:252px;height:315px">
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest collection -->
+  <section class="sec collections">
+    <div class="sec-head">
+      <h2 class="t-h5">Latest collection</h2>
+      <a href="collections.html" class="t-label view-all" data-hover="text-dim">View all</a>
+    </div>
+    <a href="collections.html" class="coll-card h-media" data-hover="card-overlay">
+      <img src="../assets/collections/card-1.jpg" alt="">
+      <span class="grad"></span>
+      <div class="h-content">
+        <p class="t-label">Available through July</p>
+        <div>
+          <p class="t-h3">Philip Roth</p>
+          <p class="t-h3-em">A Life in Controversy and Clarity</p>
+        </div>
+        <p class="t-caption">Selected by Name</p>
+      </div>
+    </a>
+  </section>
+
+  <!-- Shop -->
+  <section class="shop">
+    <div class="copy">
+      <p class="t-label">Shop</p>
+      <h2 class="t-h2">Printed, Worn, Carried</h2>
+    </div>
+    <div class="prods">
+      <a href="store.html" data-hover="media-lighten" style="width:310px;height:311px"><span class="h-media" style="display:block;width:100%;height:100%"><img src="../assets/home/shop-poster.jpg" alt="The Paris Review poster"></span></a>
+      <a href="store.html" data-hover="media-lighten" style="width:310px;height:444px"><span class="h-media" style="display:block;width:100%;height:100%"><img src="../assets/home/shop-tote.jpg" alt="The Paris Review tote bag"></span></a>
+      <a href="store.html" data-hover="media-lighten" style="width:251px;height:311px"><span class="h-media" style="display:block;width:100%;height:100%"><img src="../assets/home/shop-tee.jpg" alt="The Paris Review T-shirt"></span></a>
+      <a href="store.html" data-hover="media-lighten" style="width:194px;height:194px"><span class="h-media" style="display:block;width:100%;height:100%"><img src="../assets/home/shop-book.jpg" alt="The Paris Review book"></span></a>
+      <a href="store.html" data-hover="media-lighten" style="width:310px;height:244px"><span class="h-media" style="display:block;width:100%;height:100%"><img src="../assets/home/shop-cap.jpg" alt="The Paris Review merchandise"></span></a>
+    </div>
+  </section>
+
+  <!-- Event -->
+  <section class="event">
+    <img src="../assets/home/event-craig.jpg" alt="">
+    <div class="wrap">
+      <p class="t-label">A24 and The Paris Review Present</p>
+      <div class="ttl">
+        <h2 class="t-h2">An Evening<br>with Daniel Craig</h2>
+        <p class="t-caption">Tuesday, December 3, 2024<br>7:30 PM EST<br><br>Brooklyn Academy of Music,<br>Peter Jay Sharp Building<br>Howard Gilman Opera House</p>
+      </div>
+    </div>
+    <a href="#" class="cta-lg t-label" data-hover="cta-dark">Get tickets</a>
+  </section>
+
+</main>
+
+<!-- Shared footer (Figma component "Footer", 1440×900) -->
+<footer class="site-footer">
+  <div class="inner">
+    <div class="newsletter">
+      <div class="fieldset">
+        <p class="t-label">What’s new?</p>
+        <p class="t-h2">Sign up for our news and announcements.</p>
+        <label class="field"><input type="email" placeholder="E-mail address"></label>
+      </div>
+      <div><a href="#" class="cta-lg" data-hover="cta-dark">Sign up</a></div>
+    </div>
+    <div class="links">
+      <div class="col"><p>About</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">About Us</a></li><li><a href="#" data-hover="text-dim-dark">Masthead</a></li><li><a href="#" data-hover="text-dim-dark">Prizes</a></li><li><a href="#" data-hover="text-dim-dark">Media Kit</a></li><li><a href="#" data-hover="text-dim-dark">Opportunities</a></li><li><a href="#" data-hover="text-dim-dark">Submissions</a></li></ul></div>
+      <div class="col"><p>More</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Authors</a></li><li><a href="#" data-hover="text-dim-dark">Audio</a></li><li><a href="#" data-hover="text-dim-dark">Bookstores</a></li><li><a href="store.html" data-hover="text-dim-dark">Shop</a></li><li><a href="#" data-hover="text-dim-dark">Events</a></li><li><a href="#" data-hover="text-dim-dark">Donate</a></li></ul></div>
+      <div class="col"><p>Connect</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Subscribe</a></li><li><a href="#" data-hover="text-dim-dark">Newsletters</a></li><li><a href="#" data-hover="text-dim-dark">Substack</a></li><li><a href="#" data-hover="text-dim-dark">Contact</a></li><li><a href="#" data-hover="text-dim-dark">Educators</a></li></ul></div>
+      <div class="col"><p>Social</p><ul style="color:var(--white-64)">
+        <li><a href="#" data-hover="text-dim-dark">Instagram</a></li><li><a href="#" data-hover="text-dim-dark">Facebook</a></li><li><a href="#" data-hover="text-dim-dark">X</a></li><li><a href="#" data-hover="text-dim-dark">Bluesky</a></li><li><a href="#" data-hover="text-dim-dark">RSS</a></li></ul></div>
+    </div>
+  </div>
+  <p class="legal">©2026 The Paris Review. All rights reserved. &nbsp;<a href="#" data-hover="text-dim-dark">Legal</a></p>
+</footer>
+
+<script src="../js/page.js"></script>
+</body>
+</html>

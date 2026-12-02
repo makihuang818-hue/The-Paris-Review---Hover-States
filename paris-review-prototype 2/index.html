@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paris Review Prototype</title>
+<style>
+  :root {
+    --ui-panel: #fff; --ui-line: #e6e6e6; --ui-text: #1a1a1a; --ui-muted: #6b6b6b; --ui-faint: #9a9a9a; --ui-chip: #f1f1f1;
+    --bar-h: 48px; --panel-w: 380px;
+    --ui-font: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --ui-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: clip; }
+  body { background: #e9e9e9; font: 13px/1.45 var(--ui-font); color: var(--ui-text); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* Top bar */
+  .bar { position: fixed; inset: 0 0 auto 0; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: var(--ui-panel); border-bottom: 1px solid var(--ui-line); z-index: 10; }
+  .seg { display: inline-flex; background: var(--ui-chip); border-radius: 8px; padding: 3px; gap: 2px; }
+  .seg button { padding: 5px 12px; border-radius: 6px; color: var(--ui-muted); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ui-text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .seg button[aria-pressed="true"] .dot { opacity: 1; }
+  .kbd { font: 11px var(--ui-mono); color: var(--ui-faint); border: 1px solid var(--ui-line); border-radius: 4px; padding: 0 4px; margin-left: 2px; }
+
+  .pager { display: inline-flex; align-items: center; gap: 4px; position: relative; transition: opacity .15s; }
+  body.guide .pager { opacity: .45; }
+  body.guide .pager:hover { opacity: 1; }
+  .pager .arrow { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; color: var(--ui-muted); }
+  .pager .arrow:hover { background: var(--ui-chip); color: var(--ui-text); }
+  .pager .current { height: 30px; padding: 0 10px 0 12px; border-radius: 7px; background: var(--ui-chip); display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-width: 190px; justify-content: space-between; }
+  .pager .current:hover { background: #e8e8e8; }
+  .pager .count { color: var(--ui-faint); font-variant-numeric: tabular-nums; font-weight: 400; }
+  .menu { position: absolute; top: 38px; right: 34px; width: 240px; background: #fff; border: 1px solid var(--ui-line); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.12); padding: 5px; display: none; }
+  .menu.open { display: block; }
+  .menu button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; text-align: left; }
+  .menu button:hover { background: var(--ui-chip); }
+  .menu button[aria-current="true"] { font-weight: 600; }
+  .menu button[aria-current="true"]::after { content: "●"; font-size: 8px; }
+  .menu .n { color: var(--ui-faint); font: 11px var(--ui-mono); margin-right: 8px; }
+
+  /* Stage */
+  .stage { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; overflow: clip; }
+  body.guide .stage { left: var(--panel-w); }
+  .frame-wrap { position: absolute; top: 0; left: 0; transform-origin: top left; }
+  iframe { display: block; border: 0; width: 1440px; background: #fff; }
+
+  /* Left panel: list of hover styles */
+  .panel { position: fixed; top: var(--bar-h); left: 0; bottom: 0; width: var(--panel-w); background: var(--ui-panel); border-right: 1px solid var(--ui-line); overflow-y: auto; display: none; z-index: 5; }
+  body.guide .panel { display: block; }
+  .type { padding: 22px 16px; border-bottom: 1px solid var(--ui-line); cursor: pointer; }
+  .type .head { display: flex; align-items: center; gap: 8px; }
+  /* dot in front of the title when selected */
+  .type .head::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ui-text); flex: none; margin-right: -15px; opacity: 0; transform: scale(.4); transition: opacity .15s, transform .15s, margin .15s; }
+  .type.is-active .head::before { opacity: 1; transform: scale(1); margin-right: 0; }
+  .type .name { font-weight: 600; font-size: 13.5px; flex: 1; }
+  .type .chips { margin-left: auto; display: flex; gap: 4px; flex: none; }
+  .chip { font-size: 11px; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+  .chip.anim { background: #1a1a1a; color: #fff; }
+  .chip.inferred { background: #fff4e5; color: #a35a00; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="Mode">
+    <button id="m-proto" aria-pressed="true"><span class="dot"></span>Prototype</button>
+    <button id="m-guide" aria-pressed="false"><span class="dot"></span>Hover states <span class="kbd">H</span></button>
+  </div>
+  <div class="pager">
+    <button class="arrow" id="prev" aria-label="Previous page">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2.5 4.5 7 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="current" id="current" aria-haspopup="true"><span id="cur-name">Home</span><span class="count" id="cur-count">1 / 9</span></button>
+    <button class="arrow" id="next" aria-label="Next page">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2.5 9.5 7 5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="menu" id="menu" role="menu"></div>
+  </div>
+</div>
+
+<aside class="panel" id="panel" aria-label="Hover States Styles">
+  <div id="types"></div>
+</aside>
+
+<div class="stage" id="stage"><div class="frame-wrap" id="wrap"><iframe id="frame" title="Prototype page"></iframe></div></div>
+
+<script>
+const PAGES = [
+  { slug: "home",               name: "Home" },
+  { slug: "about",              name: "About" },
+  { slug: "collections",        name: "Collections" },
+  { slug: "issue",              name: "Quarterly · Issue" },
+  { slug: "interviews",         name: "Interviews" },
+  { slug: "interviews-series",  name: "Interviews · Series menu" },
+  { slug: "interviews-index",   name: "Interviews · Index" },
+  { slug: "store",              name: "Store" },
+  { slug: "info",               name: "Bookstores" },
+];
+
+const TYPES = [
+  { id: "cta",             name: "Outline button",       anim: "Smart animate · Ease out · 150ms" },
+  { id: "cta-dark",        name: "Outline button, dark", anim: "Smart animate · Ease out · 150ms" },
+  { id: "link-underline",  name: "Underlined link",      anim: "Instant" },
+  { id: "text-dim",        name: "Text dim",             anim: "Instant" },
+  { id: "text-dim-dark",   name: "Text brighten, dark",  anim: "Instant", inferred: true },
+  { id: "title-underline", name: "Title underline",      anim: "Instant" },
+  { id: "card-overlay",    name: "Card darken",          anim: "Smart animate · Ease out · 300ms" },
+  { id: "media-lighten",   name: "Image lighten",        anim: "Instant" },
+  { id: "tab",             name: "Tab",                  anim: "Instant" },
+  { id: "text-brighten",   name: "Muted text brighten",  anim: "Instant", inferred: true },
+];
+
+const $ = (s) => document.querySelector(s);
+const frame = $("#frame"), wrap = $("#wrap");
+let idx = 0, guide = false, activeType = TYPES[0].id;
+
+/* ---------- frame source ---------- */
+function load() {
+  frame.src = guide
+    ? `pages/_specimens.html?type=${activeType}&v=${Date.now()}`
+    : `pages/${PAGES[idx].slug}.html?v=${Date.now()}`; /* cache-bust so edits always show */
+}
+
+/* ---------- page switching ---------- */
+function renderMenu() {
+  $("#menu").innerHTML = PAGES.map((p, i) => `<button role="menuitem" data-i="${i}" aria-current="${i === idx}"><span><span class="n">${String(i + 1).padStart(2, "0")}</span>${p.name}</span></button>`).join("");
+}
+function setIndex(i, doLoad = true) {
+  idx = (i + PAGES.length) % PAGES.length;
+  $("#cur-name").textContent = PAGES[idx].name;
+  $("#cur-count").textContent = `${idx + 1} / ${PAGES.length}`;
+  renderMenu();
+  if (doLoad) { if (guide) setGuide(false); else load(); }
+  writeHash();
+}
+$("#prev").onclick = () => setIndex(idx - 1);
+$("#next").onclick = () => setIndex(idx + 1);
+$("#current").onclick = (e) => { e.stopPropagation(); $("#menu").classList.toggle("open"); };
+$("#menu").onclick = (e) => { const b = e.target.closest("button[data-i]"); if (b) { setIndex(+b.dataset.i); $("#menu").classList.remove("open"); } };
+document.addEventListener("click", () => $("#menu").classList.remove("open"));
+
+/* ---------- mode ---------- */
+function setGuide(on) {
+  guide = on;
+  document.body.classList.toggle("guide", on);
+  $("#m-proto").setAttribute("aria-pressed", !on);
+  $("#m-guide").setAttribute("aria-pressed", on);
+  fit();
+  load();
+  writeHash();
+}
+$("#m-proto").onclick = () => guide && setGuide(false);
+$("#m-guide").onclick = () => !guide && setGuide(true);
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "h" || e.key === "H") setGuide(!guide);
+});
+
+/* ---------- scale the 1440px canvas to fit ---------- */
+function fit() {
+  const w = window.innerWidth - (guide ? 380 : 0), h = window.innerHeight - 48;
+  const s = Math.min(1, w / 1440);
+  frame.style.height = Math.ceil(h / s) + "px";
+  wrap.style.left = s < 1 ? "0" : `${(w - 1440) / 2}px`;
+  wrap.style.transform = `scale(${s})`;
+}
+window.addEventListener("resize", fit);
+
+/* ---------- left panel ---------- */
+function renderTypes() {
+  $("#types").innerHTML = TYPES.map((t) => `
+    <div class="type${t.id === activeType ? " is-active" : ""}" data-type="${t.id}">
+      <div class="head"><span class="name">${t.name}</span><span class="chips">${t.inferred ? `<span class="chip inferred">Inferred</span>` : ""}<span class="chip anim">${t.anim}</span></span></div>
+    </div>`).join("");
+}
+$("#types").addEventListener("click", (e) => {
+  const el = e.target.closest(".type");
+  if (!el || el.dataset.type === activeType) return;
+  activeType = el.dataset.type;
+  document.querySelectorAll(".type").forEach((n) => n.classList.toggle("is-active", n === el));
+  load();
+  writeHash();
+});
+
+/* follow in-page navigation */
+frame.addEventListener("load", () => {
+  if (guide) return;
+  try {
+    const slug = frame.contentWindow.location.pathname.split("/").pop().replace(".html", "");
+    const i = PAGES.findIndex((p) => p.slug === slug);
+    if (i >= 0 && i !== idx) setIndex(i, false);
+  } catch (e) {}
+});
+
+/* ---------- hash state ---------- */
+function writeHash() { history.replaceState(null, "", guide ? `#hover&${activeType}` : `#${PAGES[idx].slug}`); }
+(function init() {
+  const [a, b] = location.hash.slice(1).split("&");
+  if (a === "hover") {
+    if (TYPES.some((t) => t.id === b)) activeType = b;
+    renderTypes();
+    setIndex(0, false);
+    setGuide(true);
+  } else {
+    renderTypes();
+    const i = PAGES.findIndex((p) => p.slug === a);
+    setIndex(i >= 0 ? i : 0, false);
+    fit();
+    load();
+  }
+})();
+</script>
+</body>
+</html>

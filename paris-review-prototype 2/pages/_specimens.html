@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Hover examples</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body.specimens { background: #f4f4f4; padding: 56px 80px 120px; min-height: 100vh; }
+  .sp-head { font: 600 30px/1.2 ui-sans-serif, system-ui, -apple-system, sans-serif; color: #1a1a1a; margin-bottom: 36px; }
+  .sp-list { display: flex; flex-direction: column; gap: 56px; }
+  .sp-item { display: flex; flex-direction: column; gap: 14px; }
+  .sp-label { font: 600 20px/1.3 ui-sans-serif, system-ui, -apple-system, sans-serif; color: #333; display: flex; gap: 14px; align-items: baseline; }
+  .sp-label small { color: #8a8a8a; font-weight: 400; font-size: 18px; }
+  .sp-stage { background: #fff; padding: 64px; display: flex; justify-content: center; align-items: flex-start; border-radius: 4px; overflow: hidden; }
+  .sp-stage.bg-black { background: #000; color: #fff; }
+  .sp-stage.bg-off { background: var(--off-white); }
+  .sp-stage .sp-module { flex: none; }
+  .sp-ctx { display: contents !important; }
+  .sp-empty { font: 14px ui-sans-serif, system-ui, sans-serif; color: #888; }
+</style>
+</head>
+<body class="specimens" data-page="_specimens">
+<p class="sp-head" id="head"></p>
+<div class="sp-list" id="list"></div>
+
+<script>
+/* Up to 4 real modules per hover type, cloned live from the prototype pages
+   (so they always match the pages and use the same hover CSS). */
+const PICKS = {
+  "cta": [
+    { page: "home", sel: '[data-hover="cta"]', nth: 1, label: "Large", from: "Home · Subscribe now" },
+    { page: "home", sel: '[data-hover="cta"]', nth: 0, label: "Small", from: "Header · Subscribe" },
+    { page: "interviews", sel: '[data-hover="cta"]', nth: 0, label: "Small", from: "Interviews header · Give a Gift" },
+  ],
+  "cta-dark": [
+    { page: "home", sel: '[data-hover="cta-dark"]', nth: 0, bg: "black", label: "On black", from: "Home · Event" },
+    { page: "home", sel: '.site-footer [data-hover="cta-dark"]', nth: 0, bg: "black", label: "Muted start (32%)", from: "Footer · Sign up" },
+  ],
+  "link-underline": [
+    { page: "home", sel: '[data-hover="link-underline"]', nth: 0, label: "2px rule", from: "Home · Purchase the Issue" },
+    { page: "issue", sel: '[data-hover="link-underline"]', nth: 0, label: "1.5px rule", from: "Issue · View All" },
+  ],
+  "text-dim": [
+    { page: "interviews", sel: "a.dropdown", nth: 0, label: "Text + icon", from: "Interviews · All Series" },
+    { page: "interviews-series", sel: 'li > a[data-hover="text-dim"]', nth: 0, up: "ul", label: "List", from: "Interviews · Series menu" },
+    { page: "store", sel: ".pagination", nth: 0, label: "Pagination", from: "Store" },
+    { page: "home", sel: 'li > a[data-hover="text-dim"]', nth: 0, up: "ul", label: "Name list", from: "Home · Issue contents" },
+  ],
+  "text-dim-dark": [
+    { page: "home", sel: ".site-footer .links", nth: 0, bg: "black", label: "Link lists", from: "Footer" },
+  ],
+  "title-underline": [
+    { page: "home", sel: "a.item", nth: 0, w: 427, label: "Article item", from: "Home · The Daily" },
+    { page: "interviews", sel: "a.item", nth: 0, w: 310, label: "Interview item", from: "Interviews" },
+    { page: "store", sel: "a.product", nth: 0, w: 427, label: "Product card", from: "Store" },
+    { page: "issue", sel: "a.item", nth: 0, w: 310, label: "Contents entry", from: "Quarterly · Issue" },
+  ],
+  "card-overlay": [
+    { page: "collections", sel: "a.card", nth: 0, w: 660, h: 825, label: "Card", from: "Collections" },
+    { page: "home", sel: "a.coll-card", nth: 0, w: 1152, h: 695, label: "Wide card", from: "Home · Latest collection" },
+  ],
+  "media-lighten": [
+    { page: "about", sel: "a.media", nth: 0, w: 310, bg: "off", label: "Gallery image", from: "About · Archive" },
+    { page: "home", sel: '[data-hover="media-lighten"]', nth: 0, w: 310, label: "Product image", from: "Home · Shop" },
+  ],
+  "tab": [
+    { page: "store", sel: "[data-tabs]", nth: 0, label: "Tab bar (click to select)", from: "Store" },
+  ],
+  "text-brighten": [
+    { page: "info", sel: 'a[data-hover="text-brighten"]', nth: 0, up: ".list", label: "Muted list", from: "Bookstores · Continents" },
+  ],
+};
+const NAMES = { "cta": "Outline button", "cta-dark": "Outline button, dark", "link-underline": "Underlined link", "text-dim": "Text dim", "text-dim-dark": "Text brighten, dark", "title-underline": "Title underline", "card-overlay": "Card darken", "media-lighten": "Image lighten", "tab": "Tab", "text-brighten": "Muted text brighten" };
+
+const cache = {}, styled = new Set();
+async function loadPage(slug) {
+  if (!cache[slug]) cache[slug] = fetch(`${slug}.html?v=${Date.now()}`, { cache: "no-store" }).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, "text/html"));
+  const doc = await cache[slug];
+  if (!styled.has(slug)) {
+    styled.add(slug);
+    doc.querySelectorAll("style").forEach((s) => { const el = document.createElement("style"); el.textContent = s.textContent; document.head.appendChild(el); });
+  }
+  return doc;
+}
+
+/* Clone the module and rebuild its ancestor chain as display:contents shells,
+   so the page's scoped selectors (.p-home .sec .item …) still match. */
+function cloneWithContext(el) {
+  let node = el.cloneNode(true);
+  for (let a = el.parentElement; a; a = a.parentElement) {
+    const tag = a.tagName.toLowerCase() === "body" ? "div" : a.tagName.toLowerCase();
+    if (tag === "html") break;
+    const shell = document.createElement(tag);
+    if (a.className) shell.className = a.className;
+    shell.classList.add("sp-ctx");
+    shell.appendChild(node);
+    node = shell;
+  }
+  return node;
+}
+
+async function render(type) {
+  const list = document.getElementById("list");
+  document.getElementById("head").textContent = NAMES[type] || "";
+  list.innerHTML = "";
+  const picks = PICKS[type] || [];
+  if (!picks.length) { list.innerHTML = '<p class="sp-empty">No examples.</p>'; return; }
+  for (const p of picks) {
+    const doc = await loadPage(p.page);
+    let el = doc.querySelectorAll(p.sel)[p.nth || 0];
+    if (el && p.up) el = el.closest(p.up);
+    if (!el) continue;
+    const item = document.createElement("div");
+    item.className = "sp-item";
+    item.innerHTML = `<p class="sp-label">${p.label}<small>${p.from}</small></p>`;
+    const stage = document.createElement("div");
+    stage.className = "sp-stage" + (p.bg ? " bg-" + p.bg : "");
+    const wrap = document.createElement("div");
+    wrap.className = "sp-module";
+    const ctx = cloneWithContext(el);
+    let mod = ctx;
+    while (mod.classList.contains("sp-ctx")) mod = mod.firstElementChild;
+    if (p.w) mod.style.width = p.w + "px";
+    if (p.h) mod.style.height = p.h + "px";
+    wrap.appendChild(ctx);
+    stage.appendChild(wrap);
+    item.appendChild(stage);
+    list.appendChild(item);
+  }
+}
+
+render(new URLSearchParams(location.search).get("type") || "cta");
+</script>
+<script src="../js/page.js"></script>
+</body>
+</html>
